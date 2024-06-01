@@ -1,0 +1,39 @@
+
+<<*>>=
+<<id comment>>
+<<preamble>>
+<<passthru>>
+<<FncBlock>>
+<<OpBlock>>
+<<globals>>
+<<protos - static>>
+<<impl>>
+@
+
+<<passthru>>=
+/* placeholder, passthru */
+@
+
+<<FncBlock>>=
+/* function procedure block */
+@
+
+<<OpBlock>>=
+/* operator procedure block */
+@
+
+<<globals>>=
+/* placeholder, globals */
+@
+
+<<protos - static>>=
+/* placeholder, static prototypes */
+@
+
+<<impl>>=
+/* placeholder, implementation */
+@
+
+<<protos>>=
+/* placeholder, prototypes */
+@
