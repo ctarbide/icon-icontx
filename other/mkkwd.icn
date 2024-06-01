@@ -1,6 +1,6 @@
 #  mkkwd.icn
 #
-#  reads:   standard input  (typically ../runtime/keywords.r) 
+#  reads:   standard input  (typically ../runtime/keywords.r)
 #
 #  writes:  keyword.c
 #	    keyword.h
@@ -8,7 +8,7 @@
 
 procedure main()
    local kywds, klist, line, f, k, i
- 
+
    # load keywords
    kywds := set()
    while line := read() do {

@@ -2,7 +2,7 @@
  * tmem.c -- memory initialization and allocation for the translator.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
 #include "tproto.h"
 #include "tglobals.h"
 #include "tsym.h"
@@ -40,9 +40,9 @@ void tmalloc()
  */
 void tminit()
    {
-   register struct tlentry **lp;
-   register struct tgentry **gp;
-   register struct tcentry **cp;
+   struct tlentry **lp;
+   struct tgentry **gp;
+   struct tcentry **cp;
 
    lfirst = NULL;
    llast = NULL;

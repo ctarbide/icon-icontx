@@ -1,3 +1,7 @@
+
+#ifndef ICONT_INCLUDE_TREE_H
+#define ICONT_INCLUDE_TREE_H
+
 /*
  * Structure of a tree node.
  */
@@ -107,3 +111,5 @@ extern struct node tok_loc;     /* "model" token holding current location */
 #define RealNode(a)		c_str_leaf(N_Real,&tok_loc,a)
 #define ResNode(a)		int_leaf(N_Res,&tok_loc,a)
 #define StrNode(a,b)		i_str_leaf(N_Str,&tok_loc,a,b)
+
+#endif

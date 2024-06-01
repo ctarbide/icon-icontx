@@ -2,12 +2,27 @@
  * tglobals.c - declaration and initialization of icont globals.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
+
 #include "tproto.h"
+
+#ifdef Global
+#undef Global
+#endif
+
+#ifdef Init
+#undef Init
+#endif
 
 #define Global
 #define Init(v) = v
 #include "tglobals.h"			/* define globals */
+
+/*
+ * Undefine 'Global' and 'Init' so next inclusion can define 'extern's
+ */
+#undef Global
+#undef Init
 
 /*
  *  Initialize globals that cannot be handled statically.

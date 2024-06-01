@@ -106,7 +106,7 @@ char *name;
    struct lfile *nlf, *p;
    char file[MaxPath];
 
-   if (!pathfind(file, ipath, name, U1Suffix))
+   if (!pathfind(file, sizeof(file), ipath, name, U1Suffix))
      quitf("cannot resolve reference to file '%s'",name);
 
    nlf = alclfile(file);
@@ -143,21 +143,6 @@ struct lfile **lptr;
       *lptr = p->lf_link;
       return p;
       }
-   }
-
-/*
- * alclfile - allocate an lfile structure for the named file, fill
- *  in the name and return a pointer to it.
- */
-static struct lfile *alclfile(name)
-char *name;
-   {
-   struct lfile *p;
-
-   p = (struct lfile *) alloc(sizeof(struct lfile));
-   p->lf_link = NULL;
-   p->lf_name = salloc(name);
-   return p;
    }
 
 /*

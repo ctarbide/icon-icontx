@@ -1,8 +1,12 @@
+
+#ifndef ICONT_INCLUDE_LINK_H
+#define ICONT_INCLUDE_LINK_H
+
 /*
  * External declarations for the linker.
  */
 
-#include "../h/rt.h"
+/* #include "../h/rt.h" */
 
 /*
  * Miscellaneous external declarations.
@@ -34,7 +38,7 @@ extern struct lfile *llfiles;	/* list of files to link */
  */
 
 struct lentry {			/* local table entry */
-   word  l_name;		/*   index into string space of variable name */
+   word l_name;			/*   index into string space of variable name */
    int l_flag;			/*   variable flags */
    union {			/*   value field */
       int staticid;		/*     unique id for static variables */
@@ -141,3 +145,5 @@ extern struct gentry *lglast;	/* last global table entry */
  */
 
 #define RkBlkSize(gp) ((9*WordSize)+(gp)->g_nargs * sizeof(struct descrip))
+
+#endif

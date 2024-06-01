@@ -1,3 +1,7 @@
+
+#ifndef ICONT_INCLUDE_OPCODE_H
+#define ICONT_INCLUDE_OPCODE_H
+
 /*
  * Opcode table structure.
  */
@@ -14,4 +18,6 @@ struct opentry {
 extern struct opentry optable[];
 extern int NOPCODES;
 
-#include "../h/opdefs.h"
+#include "opdefs.h"
+
+#endif

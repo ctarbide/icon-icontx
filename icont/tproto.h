@@ -1,7 +1,12 @@
+
+#ifndef ICONT_INCLUDE_TPROTO_H
+#define ICONT_INCLUDE_TPROTO_H
+
 /*
  * Prototypes for functions in icont.
  */
 
+#ifndef __RTT__
 void	addinvk			(char *name, int n);
 void	addlfile		(char *name);
 void	alsolink		(char *name);
@@ -89,3 +94,6 @@ void	writecheck		(int rc);
 void	yyerror			(int tok,struct node *lval,int state);
 int	yylex			(void);
 int	yyparse			(void);
+#endif
+
+#endif

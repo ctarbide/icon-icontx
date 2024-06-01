@@ -4,12 +4,15 @@
  * (used when BinaryHeader is defined)
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
 
 static	void	doiconx		(char *argv[]);
 static	void	hsyserr		(char *av, char *file);
 
-int main(int argc, char *argv[]) {
+int main(argc, argv)
+int argc;
+char *argv[];
+   {
    char *argvx[1000];
 
    /*
@@ -24,14 +27,14 @@ int main(int argc, char *argv[]) {
    /*
     * Shift the argument list to make room for iconx in argv[0].
     */
-   do 
+   do
       argvx[argc + 1] = argv[argc];
    while (argc--);
 
    /*
     * Pass the arglist and execute iconx.
     */
-   doiconx(argvx);		
+   doiconx(argvx);
    return EXIT_FAILURE;
    }
 
@@ -55,7 +58,7 @@ static void doiconx(char *argv[]) {
    argv[0] = relfile(argv[1], "/../iconx" ExecSuffix);
    execv(argv[0], argv);  /* try iconx in same dir; just continue if absent */
 
-   if (findonpath("iconx" ExecSuffix, xcmd, sizeof(xcmd))) {   
+   if (findonpath("iconx" ExecSuffix, xcmd, sizeof(xcmd))) {
       argv[0] = xcmd;
       execv(xcmd, argv);
       hsyserr("cannot execute ", xcmd);

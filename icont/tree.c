@@ -2,9 +2,14 @@
  * tree.c -- functions for constructing parse trees
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
+
 #include "tproto.h"
 #include "tree.h"
+
+#if __RTT_PURE_C__ == 1
+#define type typ /* 'type' is an icon special name */
+#endif
 
 /*
  *  tree[1-6] construct parse tree nodes with specified values.
@@ -17,7 +22,7 @@
 nodeptr tree1(type)
 int type;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(0);
    t->n_type = type;
@@ -28,7 +33,7 @@ nodeptr tree2(type, loc_model)
 int type;
 nodeptr loc_model;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(0);
    t->n_type = type;
@@ -43,7 +48,7 @@ int type;
 nodeptr loc_model;
 nodeptr c;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(1);
    t->n_type = type;
@@ -59,7 +64,7 @@ int type;
 nodeptr loc_model;
 nodeptr c, d;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(2);
    t->n_type = type;
@@ -76,7 +81,7 @@ int type;
 nodeptr loc_model;
 nodeptr c, d, e;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(3);
    t->n_type = type;
@@ -94,7 +99,7 @@ int type;
 nodeptr loc_model;
 nodeptr c, d, e, f;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(4);
    t->n_type = type;
@@ -111,7 +116,7 @@ nodeptr c, d, e, f;
 nodeptr buildarray(a,lb,e,rb)
 nodeptr a, lb, e, rb;
    {
-   register nodeptr t, t2;
+   nodeptr t, t2;
    if (e->n_type == N_Elist) {
       t2 = int_leaf(lb->n_type, lb, (int)lb->n_field[0].n_val);
       t = tree5(N_Binop, t2, t2, buildarray(a,lb,e->n_field[0].n_ptr,rb),
@@ -128,7 +133,7 @@ int type;
 nodeptr loc_model;
 int c;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(1);
    t->n_type = type;
@@ -144,7 +149,7 @@ int type;
 nodeptr loc_model;
 char *c;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(1);
    t->n_type = type;
@@ -161,7 +166,7 @@ nodeptr loc_model;
 char *c;
 int d;
    {
-   register nodeptr t;
+   nodeptr t;
 
    t = NewNode(2);
    t->n_type = type;

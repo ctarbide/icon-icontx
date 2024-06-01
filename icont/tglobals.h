@@ -1,3 +1,14 @@
+
+#ifndef ICONT_INCLUDE_TGLOBALS_H
+
+/*
+ * Allow the very first inclusion with 'Global' and 'Init' defined to allocate
+ * and initialize the values.
+ */
+#if !(defined Global) && !(defined Init)
+#define ICONT_INCLUDE_TGLOBALS_H
+#endif
+
 /*
  *  Global variables.
  */
@@ -61,3 +72,5 @@ Global char *g_ofile	Init(NULL);	/* name of linker output file */
 
 Global char *iconxloc;			/* path to iconx */
 Global long hdrsize;			/* size of iconx header */
+
+#endif

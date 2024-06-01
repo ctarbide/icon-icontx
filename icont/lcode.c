@@ -2,13 +2,16 @@
  * lcode.c -- linker routines to parse .u1 files and produce icode.
  */
 
+#include "typedefs.h"
+
 #include "link.h"
 #include "tproto.h"
 #include "tglobals.h"
 #include "opcode.h"
 #include "keyword.h"
-#include "../h/version.h"
-#include "../h/header.h"
+
+#include "version.h"
+#include "header.h"
 
 /*
  *  This needs fixing ...
@@ -59,7 +62,7 @@ word pc = 0;		/* simulated program counter */
  */
 void gencode()
    {
-   register int op, k, lab;
+   int op, k, lab;
    int j, nargs = 0, flags, implicit = 0;
    char *name;
    word id, procname = 0;
@@ -500,10 +503,10 @@ char *name;
    }
 
 static void lemitcon(k)
-register int k;
+int k;
    {
-   register int i, j;
-   register char *s;
+   int i, j;
+   char *s;
    int csbuf[CsetSize];
    union {
       char ovly[1];  /* Array used to overlay l and f on a bytewise basis. */
@@ -559,8 +562,8 @@ static void lemitproc(name, nargs, ndyn, nstat, fstat)
 word name;
 int nargs, ndyn, nstat, fstat;
    {
-   register int i;
-   register char *p;
+   int i;
+   char *p;
    word s_indx;
    int size;
    /*
@@ -627,9 +630,9 @@ int nargs, ndyn, nstat, fstat;
 
 void gentables()
    {
-   register int i;
-   register char *s;
-   register struct gentry *gp;
+   int i;
+   char *s;
+   struct gentry *gp;
    struct fentry *fp;
    struct rentry *rp;
    struct header hdr;
@@ -922,7 +925,7 @@ static void flushcode()
  */
 static void clearlab()
    {
-   register int i;
+   int i;
 
    for (i = 0; i < (int)maxlabels; i++)
       labels[i] = 0;
@@ -937,7 +940,7 @@ int lab;
    word p, r;
    char *q;
    char *cp, *cr;
-   register int j;
+   int j;
 
    if (lab >= (int)maxlabels)
       labels  = (word *) trealloc(labels, NULL, &maxlabels, sizeof(word),

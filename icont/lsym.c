@@ -34,9 +34,9 @@ int nfields = 0;		/* number of fields in field table */
 word instid(s)
 char *s;
    {
-   register int l;
-   register word indx;
-   register char *p;
+   int l;
+   word indx;
+   char *p;
 
    indx = lsfree;
    p = s;
@@ -67,9 +67,9 @@ char *s;
 word putident(len, install)
 int len, install;
    {
-   register int hash;
-   register char *s;
-   register struct ientry *ip;
+   int hash;
+   char *s;
+   struct ientry *ip;
    int l;
 
    /*
@@ -119,8 +119,8 @@ int len, install;
  *  equal, zero if not equal.
  */
 int lexeql(l, s1, s2)
-register int l;
-register char *s1, *s2;
+int l;
+char *s1, *s2;
    {
    while (l--)
       if (*s1++ != *s2++)
@@ -136,7 +136,7 @@ static struct ientry *alcident(nam, len)
 char *nam;
 int len;
    {
-   register struct ientry *ip;
+   struct ientry *ip;
 
    ip = NewStruct(ientry);
    ip->i_blink = NULL;
@@ -163,11 +163,11 @@ void locinit()
 void putlocal(n, id, flags, imperror, procname)
 int n;
 word id;
-register int flags;
+int flags;
 int imperror;
 word procname;
    {
-   register struct lentry *lp;
+   struct lentry *lp;
    union {
       struct gentry *gp;
       int bn;
@@ -224,7 +224,7 @@ int flags;
 int nargs;
 int procid;
    {
-   register struct gentry *p;
+   struct gentry *p;
 
    flags |= F_Global;
    if ((p = glocate(id)) == NULL) {	/* add to head of hash chain */
@@ -248,7 +248,7 @@ word pc;
 union xval *valp;
 
    {
-   register struct centry *p;
+   struct centry *p;
    if (n >= (int)csize)
       lctable  = (struct centry *)trealloc(lctable, NULL, &csize,
          sizeof(struct centry), 1, "constant table");
@@ -294,8 +294,8 @@ word fname;
 struct gentry *gp;
 int fnum;
    {
-   register struct fentry *fp;
-   register struct rentry *rp, *rp2 = NULL;
+   struct fentry *fp;
+   struct rentry *rp, *rp2 = NULL;
    word hash;
 
    fp = flocate(fname);
@@ -330,7 +330,7 @@ int fnum;
 struct gentry *glocate(id)
 word id;
    {
-   register struct gentry *p;
+   struct gentry *p;
 
    p = lghash[ghasher(id)];
    while (p != NULL && p->g_name != id)
@@ -344,7 +344,7 @@ word id;
 struct fentry *flocate(id)
 word id;
    {
-   register struct fentry *p;
+   struct fentry *p;
 
    p = lfhash[fhasher(id)];
    while (p != NULL && p->f_name != id)
@@ -362,7 +362,7 @@ int flag;
 int nargs;
 int procid;
    {
-   register struct gentry *gp;
+   struct gentry *gp;
 
    gp = NewStruct(gentry);
    gp->g_blink = blink;
@@ -392,7 +392,7 @@ word name;
 int fid;
 struct rentry *rlist;
    {
-   register struct fentry *fp;
+   struct fentry *fp;
 
    fp = NewStruct(fentry);
    fp->f_blink = blink;
@@ -416,7 +416,7 @@ struct rentry *link;
 struct gentry *gp;
 int fnum;
    {
-   register struct rentry *rp;
+   struct rentry *rp;
 
    rp = NewStruct(rentry);
    rp->r_link = link;
@@ -433,8 +433,8 @@ int fnum;
 int blocate(s_indx)
 word s_indx;
    {
-register char *s;
-   register int i;
+char *s;
+   int i;
    extern char *ftable[];
    extern int ftbsize;
 

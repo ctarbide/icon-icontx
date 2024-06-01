@@ -6,7 +6,8 @@
 #include "tglobals.h"
 #include "tproto.h"
 #include "opcode.h"
-#include "../h/version.h"
+
+#include "version.h"
 
 /*
  * Prototypes.
@@ -23,8 +24,8 @@ int nrecords = 0;		/* number of records in program */
  */
 void readglob()
    {
-   register word id;
-   register int n, op;
+   word id;
+   int n, op;
    int i, k;
    int implicit = 0;
    char *name;
@@ -289,7 +290,7 @@ char *filename;
    char *name;
    struct gentry *gp = NULL, **rp;
 
-   makename(inname, SourceDir, filename, U1Suffix);
+   makename(inname, sizeof(inname), SourceDir, filename, U1Suffix);
    infile = fopen(inname, "r");
    if (infile == NULL)
       quitf("cannot open %s", inname);

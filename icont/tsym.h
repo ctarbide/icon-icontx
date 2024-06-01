@@ -1,3 +1,7 @@
+
+#ifndef ICONT_INCLUDE_TSYM_H
+#define ICONT_INCLUDE_TSYM_H
+
 /*
  * Structures for symbol table entries.
  */
@@ -67,3 +71,5 @@ extern struct tgentry *glast;	/* last global table entry */
 #define ghasher(x)	(((word)x)&gmask)	 /* global symbol table */
 #define lhasher(x)	(((word)x)&lmask)	 /* local symbol table */
 #define chasher(x)	(((word)x)&cmask)	 /* constant symbol table */
+
+#endif

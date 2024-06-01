@@ -1,3 +1,7 @@
+
+#ifndef ICONT_INCLUDE_KEYWORD_H
+#define ICONT_INCLUDE_KEYWORD_H
+
 /*
  * keyword.h -- Keyword manifest constants.
  *
@@ -68,3 +72,5 @@
 #define K_WINDOW      62
 #define K_X           63
 #define K_Y           64
+
+#endif

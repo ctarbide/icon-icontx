@@ -1,0 +1,47 @@
+
+#ifndef ICONT_INCLUDE_VERSION_H
+#define ICONT_INCLUDE_VERSION_H
+
+/*
+ * version.h -- version identification
+ */
+
+#undef DVersion
+#undef Version
+#undef UVersion
+#undef IVersion
+
+/*
+ *  Icon version number and date.
+ *  These are the only two entries that change any more.
+ */
+#define VersionNumber "9.5.22e"
+#define VersionDate "July 23, 2022"
+
+/*
+ * Version number to ensure format of data base matches version of iconc
+ *  and rtt.
+ */
+#define DVersion "9.0.00"
+
+/*
+ *  &version
+ */
+#define Version  "Icon Version " VersionNumber ", " VersionDate
+
+/*
+ * Version numbers to be sure that ucode is compatible with the linker
+ * and that icode is compatible with the run-time system.
+ */
+
+#define UVersion "U9.0.00"
+
+#if IntBits == 32
+   #define IVersion "I9.0.00/32"
+#endif				/* IntBits == 32 */
+
+#if IntBits == 64
+   #define IVersion "I9.0.00/64"
+#endif				/* IntBits == 64 */
+
+#endif

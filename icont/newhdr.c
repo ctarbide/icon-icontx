@@ -4,7 +4,7 @@
  * Definition of BinaryHeader activates the inclusion.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
 
 void putbyte(FILE *fout, int b);
 
@@ -44,7 +44,7 @@ int main(int argc, char *argv[])
     * Create an array large enough to hold iconx.hdr (+1 for luck)
     * This array shall be included by link.c (and is nominally called
     * hdr.h)
-    */ 
+    */
    fprintf(fout, "static unsigned char iconxhdr[MaxHdr+1] = {\n");
 
    /*

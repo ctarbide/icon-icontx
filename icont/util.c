@@ -2,10 +2,14 @@
  *  util.c -- general utility functions.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
 #include "tproto.h"
 #include "tglobals.h"
 #include "tree.h"
+
+#if __RTT_PURE_C__ == 1
+#define table tbl /* 'table' is an icon type */
+#endif
 
 /*
  * Information about Icon functions.
@@ -17,7 +21,7 @@
 char *ftable[] = {
 #define FncDef(p,n) Lit(p),
 #define FncDefV(p) Lit(p),
-#include "../h/fdefs.h"
+#include "fdefs.h"
 #undef FncDef
 #undef FncDefV
    };

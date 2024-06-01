@@ -9,7 +9,7 @@
 
 int nlflag = 0;		/* newline last seen */
 
-#define tonum(c)	(isdigit(c) ? (c - '0') : ((c & 037) + 9))
+#define llex_tonum(c)	(isdigit(c) ? (c - '0') : ((c & 037) + 9))
 
 /*
  * getopc - get an opcode from infile, return the opcode number (via
@@ -18,9 +18,9 @@ int nlflag = 0;		/* newline last seen */
 int getopc(id)
 char **id;
    {
-   register char *s;
-   register struct opentry *p;
-   register int test;
+   char *s;
+   struct opentry *p;
+   int test;
    word indx;
    int low, high, cmp;
 
@@ -65,8 +65,8 @@ word getid()
  */
 word getstr()
    {
-   register int c;
-   register word indx;
+   int c;
+   word indx;
 
    indx = lsfree;
    while ((c = getc(infile)) == ' ' || c == '\t') ;
@@ -93,8 +93,8 @@ word getstr()
  */
 word getrest()
    {
-   register int c;
-   register word indx;
+   int c;
+   word indx;
 
    indx = lsfree;
    while ((c = getc(infile)) != '\n' && c != EOF) {
@@ -116,7 +116,7 @@ word getrest()
  */
 int getdec()
    {
-   register int c, n;
+   int c, n;
    int sign = 1, rv;
 
    n = 0;
@@ -141,7 +141,7 @@ int getdec()
  */
 int getoct()
    {
-   register int c, n;
+   int c, n;
 
    n = 0;
    while ((c = getc(infile)) == ' ' || c == '\t') ;
@@ -163,9 +163,9 @@ long getint(j,wp)
    int j;
    word *wp;
    {
-   register int c;
+   int c;
    int over = 0;
-   register word indx;
+   word indx;
    double result = 0;
    unsigned long lresult = 0;
    double radix;
@@ -194,7 +194,7 @@ long getint(j,wp)
       while ((c = getc(infile)) != 0) {
          lsspace[indx++] = c;
          if (isdigit(c) || isalpha(c))
-            c = tonum(c);
+            c = llex_tonum(c);
          else
             break;
          result = result * radix + c;
@@ -221,9 +221,9 @@ long getint(j,wp)
 double getreal()
    {
    double n;
-   register int c, d, e;
+   int c, d, e;
    int esign;
-   register char *s, *ep;
+   char *s, *ep;
    char cbuf[128];
 
    s = cbuf;
@@ -276,7 +276,7 @@ double getreal()
 
 int getlab()
    {
-   register int c;
+   int c;
 
    while ((c = getc(infile)) != 'L' && c != EOF && c != '\n') ;
    if (c == 'L')
@@ -290,9 +290,9 @@ int getlab()
  *  of octal bytes, and return its index into the string table.
  */
 word getstrlit(l)
-register int l;
+int l;
    {
-   register word indx;
+   word indx;
 
    if (lsfree + l >= stsize)
       lsspace = (char *)trealloc(lsspace, NULL, &stsize, 1, l, "string space");
@@ -311,7 +311,7 @@ register int l;
  */
 void newline()
    {
-   register int c;
+   int c;
 
    if (!nlflag) {
       while ((c = getc(infile)) != '\n' && c != EOF) ;

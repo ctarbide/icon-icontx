@@ -5,14 +5,15 @@
 #include "link.h"
 #include "tproto.h"
 #include "tglobals.h"
-#include "../h/header.h"
+
+#include "header.h"
 
 #include <sys/types.h>
 #include <sys/stat.h>
 
 #ifdef BinaryHeader
-   #include "hdr.h"
-#endif					/* BinaryHeader */
+#include "hdr.h"
+#endif
 
 static	void	setexe	(char *fname);
 
@@ -58,8 +59,8 @@ char *outname;
     */
    for (lf = llfiles; lf != NULL; lf = lf->lf_link) {
       filename = lf->lf_name;
-      makename(inname, SourceDir, filename, U2Suffix);
-      makename(icnname, TargetDir, filename, SourceSuffix);
+      makename(inname, sizeof(inname), SourceDir, filename, U2Suffix);
+      makename(icnname, sizeof(icnname), TargetDir, filename, SourceSuffix);
       infile = fopen(inname, "r");
       if (infile == NULL)
          quitf("cannot open %s",inname);
@@ -141,8 +142,8 @@ char *outname;
    lfls = llfiles;
    while ((lf = getlfile(&lfls)) != 0) {
       filename = lf->lf_name;
-      makename(inname, SourceDir, filename, U1Suffix);
-      makename(icnname, TargetDir, filename, SourceSuffix);
+      makename(inname, sizeof(inname), SourceDir, filename, U1Suffix);
+      makename(icnname, sizeof(icnname), TargetDir, filename, SourceSuffix);
       infile = fopen(inname, "r");
       if (infile == NULL)
          quitf("cannot open %s", inname);

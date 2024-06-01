@@ -1,3 +1,7 @@
+
+#ifndef ICONT_INCLUDE_LFILE_H
+#define ICONT_INCLUDE_LFILE_H
+
 /*
  * A linked list of files named by link declarations is maintained using
  *  lfile structures.
@@ -19,3 +23,5 @@ struct invkl {
    };
 
 extern struct invkl *invkls;
+
+#endif

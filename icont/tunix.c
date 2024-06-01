@@ -2,8 +2,8 @@
  * tunix.c - user interface for Unix.
  */
 
-#include "../h/gsupport.h"
-#include "../h/version.h"
+/* #include "../h/gsupport.h" */
+#include "version.h"
 #include "tproto.h"
 #include "tglobals.h"
 
@@ -150,16 +150,16 @@ int main(int argc, char *argv[]) {
       else {
          fp = fparse(argv[optind]);		/* parse file name */
          if (*fp->ext == '\0' || smatch(fp->ext, SourceSuffix)) {
-            makename(buf, SourceDir, argv[optind], SourceSuffix);
+            makename(buf, sizeof(buf), SourceDir, argv[optind], SourceSuffix);
             *tptr++ = salloc(buf);		/* translate the .icn file */
-            makename(buf, TargetDir, argv[optind], U1Suffix);
+            makename(buf, sizeof(buf), TargetDir, argv[optind], U1Suffix);
             *lptr++ = *rptr++ = salloc(buf);	/* link & remove .u1 */
-            makename(buf, TargetDir, argv[optind], U2Suffix);
+            makename(buf, sizeof(buf), TargetDir, argv[optind], U2Suffix);
             *rptr++ = salloc(buf);		/* also remove .u2 */
             }
          else if (smatch(fp->ext, U1Suffix) || smatch(fp->ext, U2Suffix)
                || smatch(fp->ext, USuffix)) {
-            makename(buf, TargetDir, argv[optind], U1Suffix);
+            makename(buf, sizeof(buf), TargetDir, argv[optind], U1Suffix);
             *lptr++ = salloc(buf);
             }
          else
@@ -190,12 +190,12 @@ int main(int argc, char *argv[]) {
       exit(EXIT_SUCCESS);
 
    if (g_ofile == NULL)  {		/* if no -o file, synthesize a name */
-      g_ofile = salloc(makename(buf, TargetDir, lfiles[0], IcodeSuffix));
+      g_ofile = salloc(makename(buf, sizeof(buf), TargetDir, lfiles[0], IcodeSuffix));
       }
    else {				/* add extension in necessary */
       fp = fparse(g_ofile);
       if (*fp->ext == '\0' && *IcodeSuffix != '\0') /* if no ext given */
-         g_ofile = salloc(makename(buf, NULL, g_ofile, IcodeSuffix));
+         g_ofile = salloc(makename(buf, sizeof(buf), NULL, g_ofile, IcodeSuffix));
    }
 
    report("Linking");
@@ -250,7 +250,7 @@ static void execute(char *ofile, char *efile, char *args[]) {
       else if (freopen(efile, "w", stderr) == NULL)
          quitf("could not redirect stderr to %s\n", efile);
       }
-   
+
    /*
     * Export $ICONX to specify the path to iconx.
     */
@@ -330,9 +330,9 @@ static void txrun(char *(*func)(FILE*, char*), char *source, char *args[]) {
     */
    rfiles = alloc(5 * sizeof(char *));
    rfiles[0] = srcfile;
-   makename(rfiles[1] = u1, NULL, srcfile, U1Suffix);
-   makename(rfiles[2] = u2, NULL, srcfile, U2Suffix);
-   makename(rfiles[3] = icode, NULL, srcfile, IcodeSuffix);
+   makename(rfiles[1] = u1, sizeof(u1), NULL, srcfile, U1Suffix);
+   makename(rfiles[2] = u2, sizeof(u2), NULL, srcfile, U2Suffix);
+   makename(rfiles[3] = icode, sizeof(icode), NULL, srcfile, IcodeSuffix);
    rfiles[4] = NULL;
    atexit(cleanup);
 

@@ -2,7 +2,7 @@
  * tsym.c -- functions for symbol table management.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
 #include "tproto.h"
 #include "tglobals.h"
 #include "ttoken.h"
@@ -37,7 +37,7 @@ struct keyent {
 
 #define KDef(p,n) { Lit(p), n },
 static struct keyent keytab[] = {
-#include "../h/kdefs.h"
+#include "kdefs.h"
    { NULL, -1 }
 };
 
@@ -140,7 +140,7 @@ int putloc(id,id_type)
 char *id;
 int id_type;
    {
-   register struct tlentry *ptr;
+   struct tlentry *ptr;
 
    if ((ptr = llookup(id)) == NULL) {	/* add to head of hash chain */
       ptr = lhash[lhasher(id)];
@@ -159,7 +159,7 @@ static void putglob(id, id_type, n_args)
 char *id;
 int id_type, n_args;
    {
-   register struct tgentry *ptr;
+   struct tgentry *ptr;
 
    if ((ptr = glookup(id)) == NULL) {	 /* add to head of hash chain */
       ptr = ghash[ghasher(id)];
@@ -175,7 +175,7 @@ int putlit(id, idtype, len)
 char *id;
 int len, idtype;
    {
-   register struct tcentry *ptr;
+   struct tcentry *ptr;
 
    if ((ptr = clookup(id,idtype)) == NULL) {   /* add to head of hash chain */
       ptr = chash[chasher(id)];
@@ -193,7 +193,7 @@ int len, idtype;
 static struct tlentry *llookup(id)
 char *id;
    {
-   register struct tlentry *ptr;
+   struct tlentry *ptr;
 
    ptr = lhash[lhasher(id)];
    while (ptr != NULL && ptr->l_name != id)
@@ -208,7 +208,7 @@ char *id;
 static struct tgentry *glookup(id)
 char *id;
    {
-   register struct tgentry *ptr;
+   struct tgentry *ptr;
 
    ptr = ghash[ghasher(id)];
    while (ptr != NULL && ptr->g_name != id) {
@@ -225,7 +225,7 @@ static struct tcentry *clookup(id,flag)
 char *id;
 int flag;
    {
-   register struct tcentry *ptr;
+   struct tcentry *ptr;
 
    ptr = chash[chasher(id)];
    while (ptr != NULL && (ptr->c_name != id || ptr->c_flag != flag))
@@ -239,9 +239,9 @@ int flag;
  *  its number (keyid).
  */
 int klookup(id)
-register char *id;
+char *id;
    {
-   register struct keyent *kp;
+   struct keyent *kp;
 
    for (kp = keytab; kp->keyid >= 0; kp++)
       if (strcmp(kp->keyname,id) == 0)
@@ -259,7 +259,7 @@ struct tlentry *blink;
 char *name;
 int flag;
    {
-   register struct tlentry *lp;
+   struct tlentry *lp;
 
    lp = NewStruct(tlentry);
    lp->l_blink = blink;
@@ -287,7 +287,7 @@ struct tgentry *blink;
 char *name;
 int flag, nargs;
    {
-   register struct tgentry *gp;
+   struct tgentry *gp;
 
    gp = NewStruct(tgentry);
    gp->g_blink = blink;
@@ -316,7 +316,7 @@ struct tcentry *blink;
 char *name;
 int len, flag;
    {
-   register struct tcentry *cp;
+   struct tcentry *cp;
 
    cp = NewStruct(tcentry);
    cp->c_blink = blink;
@@ -342,7 +342,7 @@ int len, flag;
 void lout(fd)
 FILE *fd;
    {
-   register struct tlentry *lp;
+   struct tlentry *lp;
 
    for (lp = lfirst; lp != NULL; lp = lp->l_next)
       writecheck(fprintf(fd, "\tlocal\t%d,%06o,%s\n",
@@ -355,9 +355,9 @@ FILE *fd;
 void constout(fd)
 FILE *fd;
    {
-   register int l;
-   register char *c;
-   register struct tcentry *cp;
+   int l;
+   char *c;
+   struct tcentry *cp;
 
    for (cp = cfirst; cp != NULL; cp = cp->c_next) {
       writecheck(fprintf(fd, "\tcon\t%d,%06o", cp->c_index, cp->c_flag));
@@ -383,7 +383,7 @@ void rout(fd,name)
 FILE *fd;
 char *name;
    {
-   register struct tlentry *lp;
+   struct tlentry *lp;
    int n;
 
    if (llast == NULL)
@@ -403,8 +403,8 @@ char *name;
 void gout(fd)
 FILE *fd;
    {
-   register char *name;
-   register struct tgentry *gp;
+   char *name;
+   struct tgentry *gp;
    int n;
    struct lfile *lfl;
    struct invkl *ivl;

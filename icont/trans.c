@@ -2,9 +2,9 @@
  * trans.c - main control of the translation process.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
 #include "tproto.h"
-#include "../h/version.h"
+#include "version.h"
 #include "tglobals.h"
 #include "tsym.h"
 #include "tree.h"
@@ -87,11 +87,11 @@ char *filename, *tgtdir;
     * Form names for the .u1 and .u2 files and open them.
     *  Write the ucode version number to the .u2 file.
     */
-   makename(oname1, tgtdir, filename, U1Suffix);
+   makename(oname1, sizeof(oname1), tgtdir, filename, U1Suffix);
    codefile = fopen(oname1, "w");
    if (codefile == NULL)
       quitf("cannot create %s", oname1);
-   makename(oname2, tgtdir, filename, U2Suffix);
+   makename(oname2, sizeof(oname2), tgtdir, filename, U2Suffix);
    globfile = fopen(oname2, "w");
    if (globfile == NULL)
       quitf("cannot create %s", oname2);

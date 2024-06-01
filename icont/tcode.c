@@ -3,7 +3,8 @@
  *  code.
  */
 
-#include "../h/gsupport.h"
+/* #include "../h/gsupport.h" */
+
 #include "tproto.h"
 #include "tglobals.h"
 #include "tree.h"
@@ -83,9 +84,9 @@ nodeptr t;
  */
 
 static int traverse(t)
-register nodeptr t;
+nodeptr t;
    {
-   register int lab, n, i;
+   int lab, n, i;
    struct loopstk loopsave;
    static struct loopstk loopstk[LoopDepth];	/* loop stack */
    static struct loopstk *loopsp;
@@ -661,8 +662,8 @@ register nodeptr t;
 static void binop(op)
 int op;
    {
-   register int asgn;
-   register char *name = NULL;
+   int asgn;
+   char *name = NULL;
 
    asgn = 0;
    switch (op) {
@@ -913,7 +914,7 @@ nodeptr t;
 static void unopb(op)
 int op;
    {
-   register char *name = NULL;
+   char *name = NULL;
 
    switch (op) {
 
@@ -1076,7 +1077,7 @@ char *s, *a;
 static int alclab(n)
 int n;
    {
-   register int lab;
+   int lab;
 
    lab = nextlab;
    nextlab += n;
