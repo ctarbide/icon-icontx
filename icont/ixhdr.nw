@@ -1,0 +1,186 @@
+<<ixhdr.r - impl>>=
+/*
+ * ixhdr.c -- bootstrap header for icode files
+ *
+ * (used when BinaryHeader is defined)
+ */
+
+/* #include "../h/gsupport.h" */
+
+INTERNAL	void	doiconx		(char *argv[]);
+INTERNAL	void	hsyserr		(char *av, char *file);
+
+int main(argc, argv)
+int argc;
+char *argv[];
+   {
+   char *argvx[1000];
+
+   /*
+    * Abort if we've been invoked with setuid or setgid privileges.
+    *  Allowing such usage would open a huge security hole, because
+    *  there is no way to ensure that the right iconx will interpret
+    *  the right user program.
+    */
+   if (getuid() != geteuid() || getgid() != getegid())
+      hsyserr(argv[0], ": cannot run an Icon program setuid/setgid");
+
+   /*
+    * Shift the argument list to make room for iconx in argv[0].
+    */
+   do
+      argvx[argc + 1] = argv[argc];
+   while (argc--);
+
+   /*
+    * Pass the arglist and execute iconx.
+    */
+   doiconx(argvx);
+   return EXIT_FAILURE;
+   }
+
+/*
+ * doiconx(argv) - execute iconx, passing argument list.
+ *
+ *  To find the interpreter, first check the environment variable ICONX.
+ *  If it defines a path, it had better work, else we abort.
+ *
+ *  Failing that, check the directory containing the icode file,
+ *  and if that doesn't work, search $PATH.
+ */
+INTERNAL void doiconx(char *argv[]) {
+   char xcmd[256];
+
+   if ((argv[0] = getenv("ICONX")) != NULL && argv[0][0] != '\0') {
+      execv(argv[0], argv);		/* exec file specified by $ICONX */
+      hsyserr("cannot execute $ICONX: ", argv[0]);
+      }
+
+   argv[0] = relfile(argv[1], "/../iconx" ExecSuffix);
+   execv(argv[0], argv);  /* try iconx in same dir; just continue if absent */
+
+   if (findonpath("iconx" ExecSuffix, xcmd, sizeof(xcmd))) {
+      argv[0] = xcmd;
+      execv(xcmd, argv);
+      hsyserr("cannot execute ", xcmd);
+      }
+
+   hsyserr(argv[1], ": cannot find iconx" ExecSuffix);
+   }
+
+/*
+ * hsyserr(s1, s2) - print s1 and s2 on stderr, then abort.
+ */
+INTERNAL void hsyserr(char *s1, char *s2) {
+   fprintf(stderr, "%s%s\n", s1, s2);
+   exit(EXIT_FAILURE);
+   }
+@
+
+<<targets>>=
+ixhdr.c
+ixhdr.hdr
+@
+
+<<ixhdr.c deps>>=
+../common/cast.nw
+../common/assert.nw
+../common/compiler.nw
+icont.nw
+ixhdr.nw
+define.nw
+size_t_aux.nw
+localely.nw
+config.nw
+alloc.nw
+munix.nw
+typedefs.nw
+@
+
+<<ixhdr.hdr deps>>=
+ixhdr.nw
+ixhdr.c
+@
+
+<<build ixhdr.c>>=
+<<ixhdr - rtt functions>>
+nrn 'rtt - ixhdr' ixhdr.c "$@"
+@
+
+<<rtt - ixhdr - preamble>>=
+<<rtt - icont - preamble>>
+@
+
+<<ixhdr.c - includes>>=
+<<icont.c - includes>>
+@
+
+<<ixhdr.c - definitions>>=
+<<icont.c - definitions>>
+<<ixhdr.c - macros>>=
+<<icont.c - macros>>
+@
+
+<<ixhdr.c - header>>=
+<<c std>>
+<<ixhdr.c - includes>>
+<<size_t_aux.h>>
+<<ixhdr.c - definitions>>
+<<ixhdr.c - macros>>
+@
+
+<<ixhdr.r - noexpand>>=
+#noexpand NULL
+@
+
+<<ixhdr.r - typedefs>>=
+<<icont.r - typedefs>>
+<<ixhdr.r - enums>>=
+/*@<<icont.r - enums>>*/
+<<ixhdr.r - structs or unions>>=
+/*@<<icont.r - structs or unions>>*/
+<<ixhdr.r - globals>>=
+/*@<<icont.r - globals>>*/
+<<ixhdr.r - impl>>=
+<<icont.r - impl>>
+@
+
+<<rtt - ixhdr>>=
+<<rtt - ixhdr - preamble>>
+<<ixhdr.c - header>>
+<<ixhdr.r - noexpand>>
+#output __RTT_OUTPUT
+<<ixhdr.r - typedefs>>
+<<ixhdr.r - enums>>
+<<ixhdr.r - structs or unions>>
+<<ixhdr.r - globals>>
+<<ixhdr.r - impl>>
+@
+
+<<ixhdr.c - typedefs>>=
+<<typedef pointer>>
+@
+
+<<ixhdr.c>>=
+<<ixhdr.c - header>>
+<<ixhdr.c - typedefs>>
+/*@<<ixhdr.c - enums>>*/
+/*@<<ixhdr.c - structs or unions>>*/
+<<protos>>
+<<protos - static>>
+/*@<<globals>>*/
+<<impl>>
+@
+
+<<build ixhdr.hdr>>=
+set --
+#set -- "$@" -Wextra
+set -- "$@" -Werror -fmax-errors=3
+set -x
+gcc -O2 -Wall -ansi -pedantic "$@" ixhdr.c -oixhdr.hdr
+strip ixhdr.hdr
+@
+
+<<ixhdr - rtt functions>>=
+<<icont - rtt functions>>
+@

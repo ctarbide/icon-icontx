@@ -1,0 +1,13 @@
+<<icont.c - definitions>>=
+#define Config "linux_musl_gcc_pedantic"
+#define NoGraphics 1
+
+/*
+ * Icon configuration file for Linux with MUSL C library
+ */
+
+#define UNIX 1
+#define LoadFunc
+
+#define __ANSI_C_PEDANTIC__
+@

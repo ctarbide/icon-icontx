@@ -1,80 +1,53 @@
-#  Makefile for the Icon run-time system.
 
-include ../../Makedefs
+# automatically generated from Makefile.nw
 
-HDRS = ../h/define.h ../h/arch.h ../h/config.h ../h/typedefs.h \
-	  ../h/cstructs.h ../h/cpuconf.h ../h/grttin.h\
-	  ../h/rmacros.h ../h/rexterns.h ../h/rstructs.h \
-	  ../h/rproto.h ../h/mproto.h ../h/sys.h
+SH = sh -eu
 
-GHDRS = ../h/graphics.h ../h/xwin.h ../h/mswin.h
+SOURCES = \
+    Makefile.nw iconx.nw
 
-COBJS = ../common/long.o ../common/time.o \
- ../common/rswitch.o ../common/xwindow.o \
- ../common/alloc.o ../common/filepart.o ../common/munix.o
+TARGETS = listings.nw \
+    iconx iconx.c
 
-XNW = cnv.nw def.nw errmsg.nw fconv.nw fload.nw fmath.nw ralc.nw \
- rlrgint.nw fmisc.nw fscan.nw fstr.nw fstranl.nw fstruct.nw fsys.nw \
- fwindow.nw imain.nw imisc.nw interp.nw invoke.nw \
- keyword.nw lmisc.nw oarith.nw oasgn.nw ocat.nw ocomp.nw \
- omisc.nw oref.nw oset.nw ovalue.nw init.nw profile.nw rcoexpr.nw rcomp.nw \
- rdebug.nw rexternal.nw rmemmgt.nw rmisc.nw rstruct.nw \
- rsys.nw rwinrsc.nw rwinsys.nw rwindow.nw rcolor.nw rimage.nw data.nw
+.PHONY: all
+all: $(TARGETS)
 
-XC = cnv.c def.c errmsg.c fconv.c fload.c fmath.c ralc.c \
- rlrgint.c fmisc.c fscan.c fstr.c fstranl.c fstruct.c fsys.c \
- fwindow.c imain.c imisc.c interp.c invoke.c \
- keyword.c lmisc.c oarith.c oasgn.c ocat.c ocomp.c \
- omisc.c oref.c oset.c ovalue.c init.c profile.c rcoexpr.c rcomp.c \
- rdebug.c rexternal.c rmemmgt.c rmisc.c rstruct.c \
- rsys.c rwinrsc.c rwinsys.c rwindow.c rcolor.c rimage.c data.c
+listings.nw: $(SOURCES)
+	rm -f listings.nw
+	nofake-exec.sh --error -R'generate listings.nw' $^ -- $(SH) >listings.nw
+	chmod 0444 listings.nw
 
-XOBJS = cnv.o def.o errmsg.o fconv.o fload.o fmath.o ralc.o \
- rlrgint.o fmisc.o fscan.o fstr.o fstranl.o fstruct.o fsys.o \
- fwindow.o imain.o imisc.o interp.o invoke.o \
- keyword.o lmisc.o oarith.o oasgn.o ocat.o ocomp.o \
- omisc.o oref.o oset.o ovalue.o init.o profile.o rcoexpr.o rcomp.o \
- rdebug.o rexternal.o rmemmgt.o rmisc.o rstruct.o \
- rsys.o rwinrsc.o rwinsys.o rwindow.o rcolor.o rimage.o data.o
+iconx: listings.nw \
+    iconx.c iconx.nw
+	@SH='$(SH)' nofake-exec.sh --error -R'run recipe' --aa-- 'iconx' Makefile.nw listings.nw -- $(SH)
 
-RTT = ../rtt/rtt
+iconx.c: listings.nw \
+    ../common/assert.nw ../common/cast.nw ../common/compiler.nw ../icont/alloc.nw ../icont/arch.nw \
+    ../icont/config.nw ../icont/cpuconf.nw ../icont/cstructs.nw ../icont/define.nw ../icont/error.nw \
+    ../icont/esctab.nw ../icont/fdefs.nw ../icont/features.nw ../icont/filepart.nw ../icont/header.nw \
+    ../icont/icont.nw ../icont/ipp.nw ../icont/kdefs.nw ../icont/keyword.nw ../icont/lcode.nw \
+    ../icont/lexdef.nw ../icont/lextab.nw ../icont/lfile.nw ../icont/lglob.nw ../icont/link.nw \
+    ../icont/linkh.nw ../icont/llex.nw ../icont/lmem.nw ../icont/lnklist.nw ../icont/localely-dist.nw \
+    ../icont/long.nw ../icont/lsym.nw ../icont/munix.nw ../icont/opcode.nw ../icont/opdefs.nw \
+    ../icont/parserr.nw ../icont/report.nw ../icont/rmacros.nw ../icont/rstructs.nw ../icont/strtbl.nw \
+    ../icont/tcode.nw ../icont/tglobals.nw ../icont/tmem.nw ../icont/tparse.nw ../icont/trans.nw \
+    ../icont/tree.nw ../icont/treeh.nw ../icont/tsym.nw ../icont/tsymh.nw ../icont/ttoken.nw \
+    ../icont/typedefs.nw ../icont/util.nw ../icont/version.nw ../icont/yylex.nw cnv.nw \
+    data.nw def.nw errmsg.nw fconv.nw fload.nw \
+    fmath.nw fmisc.nw fscan.nw fstr.nw fstranl.nw \
+    fstruct.nw fsys.nw grttin.nw iconx.nw imain.nw \
+    imisc.nw init.nw interp.nw invoke.nw keyword.nw \
+    lmisc.nw munix.nw oarith.nw oasgn.nw ocat.nw \
+    ocomp.nw odefs.nw omisc.nw oref.nw oset.nw \
+    ovalue.nw profile.nw ralc.nw rcoexpr.nw rcomp.nw \
+    rdebug.nw rexternal.nw rlrgint.nw rmemmgt.nw rmisc.nw \
+    rstruct.nw rswitch.nw rsys.nw time.nw
+	@SH='$(SH)' nofake-exec.sh --error -R'run recipe' --aa-- 'iconx.c' Makefile.nw listings.nw -- $(SH)
 
-.SUFFIXES: # clean suffixes
-.SUFFIXES: .c .o .r .nw
+.PHONY: touch
+touch:
+	-touch -c $(TARGETS)
 
-all: protos.h $(XC) iconx
-
-protos.h: $(XNW)
-	nofake.sh --error -Rprotos -oprotos.h $^
-
-.r.nw:	; $(RTT) -x $*.r && mv -f 'x$*.nw' '$*.nw'
-.nw.c:	; nofake.sh --error -o'$*.c' placeholder.nw '$*.nw'
-.c.o:	; $(CC) -c $(CFLAGS) -o '$*.o' '$*.c'
-
-iconx: $(COBJS) $(XOBJS)
-	cd ../common && $(MAKE) common rswitch.o
-	$(CC) $(RLINK) -o iconx $(XOBJS) $(COBJS) $(XL) $(RLIBS) $(TLIBS)
-	rm -f ../../bin/iconx$(EXE)
-	cp iconx ../../bin
-	$(STRIP) $(SFLAGS) ../../bin/iconx$(EXE)
-
-$(COBJS):
-	cd ../common && $(MAKE)
-
-$(XOBJS): $(HDRS) $(GHDRS)
-
-data.o:  ../h/fdefs.h ../h/odefs.h ../h/kdefs.h
-
-fmisc.o: ../h/opdefs.h 
-
-imain.o: ../h/version.h ../h/header.h ../h/opdefs.h ../h/version.h
-
-init.o:  ../h/header.h ../h/odefs.h ../h/version.h
-
-keyword.o:  ../h/kdefs.h ../h/features.h ../h/version.h
-
-rdebug.o:   ../h/opdefs.h
-
-rwinrsc.o:  rxrsc.ri
-
-rwinsys.o:  rxwin.ri rmswin.ri
+.PHONY: clean
+clean:
+	-rm -f $(TARGETS)

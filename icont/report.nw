@@ -1,0 +1,7 @@
+<<icont.r - impl>>=
+INTERNAL void report(const char *s) {
+   const char *c = strchr(s, '\n') ? "" : ":\n";
+   if (!silent)
+      fprintf(stderr, "%s%s", s, c);
+   }
+@

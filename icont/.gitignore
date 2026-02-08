@@ -1,0 +1,17 @@
+*~
+*.o
+*.stamp
+/nrn.input
+/nrn_n.r
+/nrn_nr.E
+/nrn_nr.nw
+/nrn_nrn.output
+/icont.c
+/icont
+/ixhdr
+/ixhdr.c
+/ixhdr.hdr
+/newhdr
+/newhdr.c
+/hdr.h
+/localely-dist.nw

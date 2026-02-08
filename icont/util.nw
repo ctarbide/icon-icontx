@@ -1,0 +1,92 @@
+<<icont.r - globals>>=
+/*
+ *  util.c -- general utility functions.
+ */
+
+/*
+ * Information about Icon functions.
+ */
+
+/*
+ * Names of Icon functions.
+ */
+INTERNAL const char *ftable[] = {
+#define FncDef(p,n) Lit(p),
+#define FncDefV(p) Lit(p),
+<<fdefs.h>>
+#undef FncDef
+#undef FncDefV
+   };
+
+INTERNAL int ftbsize = sizeof(ftable) / sizeof(char *);
+@
+
+<<icont.r - impl>>=
+/*
+ * tcalloc - allocate and zero m*n bytes
+ */
+INTERNAL pointer tcalloc(m, n)
+unsigned int m, n;
+   {
+   pointer a;
+
+   if ((a = calloc(m, n)) == 0)
+      quit("out of memory");
+   return a;
+   }
+
+
+/* TODO: revise trealloc prototype, make use of size_t */
+
+/*
+ * trealloc - realloc a table making it half again larger and zero the
+ *   new part of the table.
+ */
+INTERNAL pointer trealloc(table, tblfree, size, unit_size__i, min_units__i, tbl_name)
+pointer table;      /* table to be realloc()ed */
+pointer tblfree;    /* reference to table free pointer if there is one */
+unsigned int *size; /* size of table */
+int unit_size__i;      /* number of bytes in a unit of the table */
+int min_units__i;      /* the minimum number of units that must be allocated. */
+const char *tbl_name;     /* name of the table */
+   {
+   ptrdiff_t free_offset;
+   size_t new_size, num_bytes, i;
+   char *new_tbl;
+   size_t unit_size = (size_t)unit_size__i;
+   size_t min_units = (size_t)min_units__i;
+   size_t cur_size = (size_t)*size;
+
+   new_size = (cur_size * 3) / 2;
+   if (new_size - cur_size < min_units)
+      new_size = cur_size + min_units;
+   num_bytes = new_size * unit_size;
+
+   if (tblfree != NULL)
+      free_offset = (uint8_t*)tblfree - (uint8_t*)table;
+
+   if ((new_tbl = realloc(table, (unsigned)num_bytes)) == NULL)
+      quitf("out of memory for %s", tbl_name);
+
+   for (i = cur_size * unit_size; i < num_bytes; ++i)
+      new_tbl[i] = 0;
+
+   *size = (unsigned int)new_size;
+   if (tblfree != NULL)
+      *(char **)tblfree = (char *)(new_tbl + free_offset);
+
+   return (pointer)new_tbl;
+   }
+
+/*
+ * round2 - round an integer up to the next power of 2.
+ */
+INTERNAL unsigned int round2(n)
+unsigned int n;
+   {
+   unsigned int b = 1;
+   while (b < n)
+      b @<<= 1;
+   return b;
+   }
+@

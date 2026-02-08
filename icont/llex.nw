@@ -1,0 +1,319 @@
+<<icont.r - globals>>=
+/*
+ * llex.c -- lexical analysis routines.
+ */
+INTERNAL int LLEX_nlflag = 0;		/* newline last seen */
+@
+
+<<icont.c - macros>>=
+#define llex_tonum(c)	(isdigit(c) ? (c - '0') : ((c & 037) + 9))
+@
+
+<<icont.r - impl>>=
+/*
+ * getopc - get an opcode from infile, return the opcode number (via
+ *  binary search of opcode table), and point id at the name of the opcode.
+ */
+INTERNAL int getopc(id)
+const char **id;
+   {
+   char *s;
+   struct opentry *p;
+   int test;
+   word indx;
+   int low, high, cmp;
+
+   indx = getstr();
+   if (indx == -1)
+      return EOF;
+   s = &lsspace[indx];
+   low = 0;
+   high = NOPCODES;
+   do {
+      test = (low + high) / 2;
+      p = &optable[test];
+      if ((cmp = strcmp(p->op_name, s)) < 0)
+         low = test + 1;
+      else if (cmp > 0)
+         high = test;
+      else {
+         *id = p->op_name;
+         return (p->op_code);
+         }
+      } while (low < high);
+   *id = s;
+   return 0;
+   }
+
+/*
+ * getid - get an identifier from infile, put it in the identifier
+ *  table, and return a index to it.
+ */
+INTERNAL word getid()
+   {
+   word indx;
+
+   indx = getstr();
+   if (indx == -1)
+      return EOF;
+   return putident((int)strlen(&lsspace[indx])+1, 1);
+   }
+
+/*
+ * getstr - get an identifier from infile and return an index to it.
+ */
+INTERNAL word getstr()
+   {
+   int c;
+   word indx;
+
+   indx = lsfree;
+   while ((c = getc(infile)) == ' ' || c == '\t') ;
+   if (c == EOF)
+      return -1;
+   while (c != ' ' && c != '\t' && c != '\n' && c != ',' && c != EOF) {
+      if (indx >= stsize)
+         lsspace = trealloc(lsspace, NULL, &stsize, 1, 1,
+            "string space");
+      lsspace[indx++] = (char)c;
+      c = getc(infile);
+      }
+   if (indx >= stsize)
+      lsspace = trealloc(lsspace, NULL, &stsize, 1, 1,
+         "string space");
+   lsspace[indx] = '\0';
+   LLEX_nlflag = (c == '\n');
+   return lsfree;
+   }
+
+/*
+ * getrest - get the rest of the line from infile, put it in the identifier
+ *  table, and return its index in the string space.
+ */
+INTERNAL word getrest()
+   {
+   int c;
+   word indx;
+
+   indx = lsfree;
+   while ((c = getc(infile)) != '\n' && c != EOF) {
+      if (indx >= stsize)
+         lsspace = trealloc(lsspace, NULL, &stsize, 1, 1,
+            "string space");
+      lsspace[indx++] = (char)c;
+      }
+   if (indx >= stsize)
+      lsspace = trealloc(lsspace, NULL, &stsize, 1, 1,
+         "string space");
+   lsspace[indx++] = '\0';
+   LLEX_nlflag = (c == '\n');
+   return putident((int)(indx - lsfree), 1);
+   }
+
+/*
+ * getdec - get a decimal integer from infile, and return it.
+ */
+INTERNAL int getdec()
+   {
+   int c, n;
+   int sign = 1, rv;
+
+   n = 0;
+   while ((c = getc(infile)) == ' ' || c == '\t') ;
+   if (c == EOF)
+      return 0;
+   if (c == '-') {
+      sign = -1;
+      c = getc(infile);
+      }
+   while (c >= '0' && c <= '9') {
+      n = n * 10 + (c - '0');
+      c = getc(infile);
+      }
+   LLEX_nlflag = (c == '\n');
+   rv = n * sign;
+   return rv;					/* some compilers ... */
+   }
+
+/*
+ * getoct - get an octal number from infile, and return it.
+ */
+INTERNAL int getoct()
+   {
+   int c, n;
+
+   n = 0;
+   while ((c = getc(infile)) == ' ' || c == '\t') ;
+   if (c == EOF)
+      return 0;
+   while (c >= '0' && c <= '7') {
+      n = (n << 3) | (c - '0');
+      c = getc(infile);
+      }
+   LLEX_nlflag = (c == '\n');
+   return n;
+   }
+
+/*
+ *  Get integer, but if it's too large for a long, put the string via wp
+ *   and return -1.
+ */
+INTERNAL long getint(j,wp)
+int j;
+word *wp;
+   {
+   int c;
+   int over = 0;
+   word indx;
+   double result = 0;
+   unsigned long lresult = 0;
+   double radix;
+   unsigned long iradix;
+
+   ++j;   /* incase we need to add a '\0' and make it into a string */
+   if (lsfree + j >= stsize)
+      lsspace = trealloc(lsspace, NULL, &stsize, 1, j, "string space");
+   indx = lsfree;
+
+   while ((c = getc(infile)) >= '0' && c <= '9') {
+      lsspace[indx++] = (char)c;
+      result = result * 10 + (c - '0');
+      lresult = lresult * 10 + ((unsigned)c - '0');
+      if (result >= MaxLong) {
+         over = 1;			/* flag overflow */
+         result = 0;			/* reset to avoid fp exception */
+         }
+      }
+   if (c == 'r' || c == 'R') {
+      lsspace[indx++] = (char)c;
+      radix = result;
+      iradix = (unsigned long)result;
+      lresult = 0;
+      result = 0;
+      while ((c = getc(infile)) != 0) {
+         lsspace[indx++] = (char)c;
+         if (isdigit(c) || isalpha(c))
+            c = llex_tonum(c);
+         else
+            break;
+         result = result * radix + c;
+         lresult = lresult * iradix + (unsigned)c;
+         if (result >= MaxLong) {
+            over = 1;			/* flag overflow */
+            result = 0;			/* reset to avoid fp exception */
+            }
+         }
+      }
+   LLEX_nlflag = (c == '\n');
+   if (!over)
+      return (long)lresult;		/* integer is small enough */
+   else {				/* integer is too large */
+      lsspace[indx++] = '\0';
+      *wp = putident((int)(indx - lsfree), 1); /* convert integer to string */
+      return -1;			/* indicate integer is too big */
+      }
+   }
+
+/*
+ * getreal - get an Icon real number from infile, and return it.
+ */
+INTERNAL double getreal()
+   {
+   double n;
+   int c, d, e;
+   int esign;
+   char *s, *ep;
+   char cbuf[128];
+
+   s = cbuf;
+   d = 0;
+   while ((c = getc(infile)) == '0')
+      ;
+   while (c >= '0' && c <= '9') {
+      *s++ = (char)c;
+      d++;
+      c = getc(infile);
+      }
+   if (c == '.') {
+      if (s == cbuf)
+         *s++ = '0';
+      *s++ = (char)c;
+      while ((c = getc(infile)) >= '0' && c <= '9')
+         *s++ = (char)c;
+      }
+   ep = s;
+   if (c == 'e' || c == 'E') {
+      *s++ = (char)c;
+      if ((c = getc(infile)) == '+' || c == '-') {
+         esign = (c == '-');
+         *s++ = (char)c;
+         c = getc(infile);
+         }
+      else
+         esign = 0;
+      e = 0;
+      while (c >= '0' && c <= '9') {
+         e = e * 10 + c - '0';
+         *s++ = (char)c;
+         c = getc(infile);
+         }
+      if (esign) e = -e;
+      e += d - 1;
+      if (abs(e) >= LogHuge)
+         *ep = '\0';
+      }
+   *s = '\0';
+   n = atof(cbuf);
+   LLEX_nlflag = (c == '\n');
+   return n;
+   }
+
+/*
+ * getlab - get a label ("L" followed by a number) from infile,
+ *  and return the number.
+ */
+INTERNAL int getlab()
+   {
+   int c;
+
+   while ((c = getc(infile)) != 'L' && c != EOF && c != '\n') ;
+   if (c == 'L')
+      return getdec();
+   LLEX_nlflag = (c == '\n');
+   return 0;
+   }
+
+/*
+ * getstrlit - get a string literal from infile, as a string
+ *  of octal bytes, and return its index into the string table.
+ */
+INTERNAL word getstrlit(l)
+int l;
+   {
+   word indx;
+
+   if (lsfree + l >= stsize)
+      lsspace = trealloc(lsspace, NULL, &stsize, 1, l, "string space");
+   indx = lsfree;
+   while (!LLEX_nlflag && l--)
+      lsspace[indx++] = (char)getoct();
+   if (indx >= stsize)
+      lsspace = trealloc(lsspace, NULL, &stsize, 1, 1,
+         "string space");
+   lsspace[indx++] = '\0';
+   return putident((int)(indx-lsfree), 1);
+   }
+
+/*
+ * newline - skip to next line.
+ */
+INTERNAL void newline()
+   {
+   int c;
+
+   if (!LLEX_nlflag) {
+      while ((c = getc(infile)) != '\n' && c != EOF) ;
+      }
+   LLEX_nlflag = 0;
+   }
+@

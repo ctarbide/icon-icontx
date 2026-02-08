@@ -1,0 +1,81 @@
+/*
+ * alloc.c -- allocation routines for the Icon compiler
+ */
+
+/* #include "../h/gsupport.h" */
+
+<<icont.r - definitions>>=
+#define SALLOCN_TAKE_STRLEN SIZE_MAX
+@
+
+<<icont.r - impl>>=
+/*
+ * sallocn - allocate and initialize string
+ *
+ * If n == SALLOCN_TAKE_STRLEN, strlen(s) is taken.
+ */
+INTERNAL char *sallocn(s, n)
+const char *s;
+size_t n;
+   {
+   char *s1;
+   if (n == SALLOCN_TAKE_STRLEN) {
+      n = strlen(s);
+      }
+   s1 = malloc(n + 1);
+   if (s1 == NULL) {
+      fprintf(stderr, "salloc(%d): out of memory\n", (int)strlen(s) + 1);
+      exit(EXIT_FAILURE);
+      }
+   memcpy(s1, s, n);
+   s1[n] = '\0';
+   return s1;
+   }
+
+/*
+ * salloc - allocate and initialize string
+ */
+INTERNAL char *salloc(s)
+const char *s;
+   {
+   return sallocn(s, SALLOCN_TAKE_STRLEN);
+   }
+
+/*
+ * alloc - allocate n bytes
+ */
+pointer alloc(n)
+unsigned int n;
+   {
+   pointer a;
+
+   if (n == 0)				/* Work-around for 0 allocation */
+      n = 1;
+
+   a = calloc(n, sizeof(char));
+   if (a == NULL) {
+      fprintf(stderr, "alloc(%d): out of memory\n", (int)n);
+      exit(EXIT_FAILURE);
+      }
+   return a;
+   }
+
+/*
+ * alloc - allocate n bytes
+ */
+pointer alloc_szt(n)
+size_t n;
+   {
+   pointer a;
+
+   if (n == 0)				/* Work-around for 0 allocation */
+      n = 1;
+
+   a = calloc(n, sizeof(char));
+   if (a == NULL) {
+      fprintf(stderr, "alloc_szt(%d): out of memory\n", (int)n);
+      exit(EXIT_FAILURE);
+      }
+   return a;
+   }
+@

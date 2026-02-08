@@ -1,0 +1,361 @@
+
+<<iconx.c - header>>=
+<<c std>>
+<<iconx.c - includes>>
+<<iconx.c - definitions>>
+<<iconx.c - macros>>
+@
+
+<<iconx.r - noexpand>>=
+#noexpand NULL
+@
+
+<<rtt - iconx - preamble>>=
+#ifndef __RTT__
+#error "Not using rtt?"
+#endif
+#define __STRICT_ANSI__ 1
+#define __STDC__ 1
+#define __STDC_VERSION__ 199901L
+<<iconx.r - passthru>>
+<<iconx.r - typedef IGNORE>>
+<<iconx.r - definitions>>
+<<iconx.r - macros>>
+@
+
+this header is used by both rtt and the final c file
+
+<<rtt - iconx>>=
+<<rtt - iconx - preamble>>
+<<iconx.c - header>>
+<<iconx.r - noexpand>>
+#output __RTT_OUTPUT
+<<iconx.r - typedefs>>
+<<iconx.r - enums>>
+<<iconx.r - structs or unions>>
+<<iconx.r - globals>>
+<<iconx.r - globals - data>>
+<<iconx.r - impl>>
+@
+
+<<c std>>=
+#ifndef _BSD_SOURCE
+#define _BSD_SOURCE
+#endif
+#ifndef _ISOC99_SOURCE
+#define _ISOC99_SOURCE
+#endif
+#ifndef _XOPEN_SOURCE
+#define _XOPEN_SOURCE           600
+#endif
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE         200112L
+#endif
+@
+
+<<iconx.r - passthru>>=
+#define __PT__va_arg(_1, _2) passthru(va_arg(_1, passthru(_2)))
+
+#define __PT__fpclassify(x) passthru(fpclassify(passthru(x)))
+#define __PT__isinf(x)      passthru(     isinf(passthru(x)))
+#define __PT__isnan(x)      passthru(     isnan(passthru(x)))
+#define __PT__isnormal(x)   passthru(  isnormal(passthru(x)))
+#define __PT__isfinite(x)   passthru(  isfinite(passthru(x)))
+
+#undef va_arg
+#define va_arg(_1, _2) __PT__va_arg(_1, _2)
+@
+
+ignored typedefs in rtt
+
+<<iconx.r - typedef IGNORE>>=
+typedef IGNORE __builtin_va_list;
+typedef IGNORE va_list;
+typedef IGNORE _Bool;
+@
+
+<<iconx.r - noexpand - system>>=
+#ifdef INFINITY
+#noexpand INFINITY
+#endif
+#ifdef isalpha
+#noexpand isalpha
+#endif
+#ifdef UINT64_MAX
+#noexpand UINT64_MAX
+#endif
+#ifdef UINT32_MAX
+#noexpand UINT32_MAX
+#endif
+@
+
+<<iconx.r - noexpand>>=
+<<iconx.r - noexpand - system>>
+@
+
+<<iconx.c - typedefs>>=
+<<typedef ALIGN>>
+<<typedef DIGIT>>
+<<typedef word>>
+<<typedef uword>>
+<<typedef pointer>>
+<<typedef dptr>>
+<<typedef C_integer>>
+<<typedef continuation>>
+<<typedef inst>>
+<<typedef nodeptr>>
+<<typedef cdefn_t>>
+<<typedef infile_t>>
+<<typedef buffer_t>>
+<<typedef context>>
+<<typedef cstate>>
+@
+
+<<iconx.c - enums>>=
+/*@<<untagged enums>>*/
+@
+
+<<iconx.c - structs or unions>>=
+<<union field>>
+<<struct node>>
+<<struct toktab>>
+<<struct optab>>
+<<struct str_buf>>
+<<struct str_buf_frag>>
+<<struct str_entry>>
+<<struct ppcmd>>
+<<struct fileparts>>
+<<struct keyent>>
+<<struct loopstk>>
+<<struct casestk>>
+<<struct creatstk>>
+<<struct lfile>>
+<<struct invkl>>
+<<struct tlentry>>
+<<struct tgentry>>
+<<struct tcentry>>
+<<struct b_cset>>
+<<struct pstrnm>>
+<<union numeric>>
+<<struct descrip>>
+<<struct header>>
+/*@<<struct sdescrip>>*/
+<<struct b_proc>>
+<<struct b_real>>
+<<struct b_file>>
+<<struct b_list>>
+<<struct b_lelem>>
+<<struct b_table>>
+<<struct b_telem>>
+<<struct b_set>>
+<<struct b_selem>>
+<<struct b_record>>
+<<struct b_tvsubs>>
+<<struct b_tvtbl>>
+<<struct pf_marker>>
+<<struct b_refresh>>
+<<struct b_coexpr>>
+<<struct b_external>>
+<<struct b_slots>>
+<<struct b_bignum>>
+<<union block>>
+<<struct region>>
+<<struct hgstate>>
+/*@<<struct b_iproc>>*/ /* TODO: delete this */
+<<struct dpair>>
+<<struct errtab>>
+<<struct gentry>>
+<<union xval>>
+<<struct rentry>>
+<<struct fentry>>
+<<struct ientry>>
+<<struct lentry>>
+<<struct centry>>
+<<struct ipc_line>>
+<<struct ipc_fname>>
+<<struct opentry>>
+<<struct ef_marker>>
+<<struct gf_marker>>
+<<struct gf_smallmarker>>
+<<struct profbin>>
+<<struct astkblk>>
+<<struct b_extlfuns>>
+<<struct tend_desc>>
+@
+
+<<iconx.c>>=
+<<iconx.c - header>>
+<<iconx.c - typedefs>>
+<<iconx.c - enums>>
+<<iconx.c - structs or unions>>
+<<protos>>
+<<protos - static>>
+<<FncBlock>>
+<<OpBlock>>
+<<globals>>
+<<impl>>
+@
+
+<<targets>>=
+iconx.c
+iconx
+@
+
+<<iconx.c deps>>=
+../common/cast.nw
+../common/assert.nw
+../common/compiler.nw
+../icont/icont.nw
+../icont/arch.nw
+../icont/cpuconf.nw
+../icont/define.nw
+../icont/config.nw
+../icont/typedefs.nw
+../icont/opdefs.nw
+../icont/error.nw
+../icont/treeh.nw
+../icont/tree.nw
+../icont/yylex.nw
+../icont/ttoken.nw
+../icont/rstructs.nw
+../icont/parserr.nw
+../icont/trans.nw
+../icont/tmem.nw
+../icont/lexdef.nw
+../icont/lextab.nw
+../icont/tglobals.nw
+../icont/fdefs.nw
+../icont/util.nw
+../icont/strtbl.nw
+../icont/cstructs.nw
+../icont/alloc.nw
+../icont/report.nw
+../icont/ipp.nw
+../icont/localely-dist.nw
+../icont/filepart.nw
+../icont/version.nw
+../icont/tparse.nw
+../icont/kdefs.nw
+../icont/tsymh.nw
+../icont/tsym.nw
+../icont/keyword.nw
+../icont/tcode.nw
+../icont/lfile.nw
+../icont/lnklist.nw
+../icont/linkh.nw
+../icont/rmacros.nw
+../icont/header.nw
+../icont/features.nw
+../icont/munix.nw
+../icont/link.nw
+../icont/lmem.nw
+../icont/lglob.nw
+../icont/llex.nw
+../icont/lsym.nw
+../icont/lcode.nw
+../icont/long.nw
+../icont/opcode.nw
+../icont/esctab.nw
+iconx.nw
+imain.nw
+interp.nw
+cnv.nw
+fload.nw
+init.nw
+odefs.nw
+oasgn.nw
+grttin.nw
+oref.nw
+ocat.nw
+oset.nw
+oarith.nw
+ocomp.nw
+ovalue.nw
+omisc.nw
+rlrgint.nw
+ralc.nw
+rstruct.nw
+fstruct.nw
+rcomp.nw
+rmisc.nw
+data.nw
+imisc.nw
+fconv.nw
+fmath.nw
+fstranl.nw
+fmisc.nw
+fstr.nw
+fsys.nw
+fscan.nw
+lmisc.nw
+keyword.nw
+errmsg.nw
+rdebug.nw
+def.nw
+rmemmgt.nw
+rexternal.nw
+rsys.nw
+profile.nw
+time.nw
+invoke.nw
+rcoexpr.nw
+rswitch.nw
+munix.nw
+@
+
+<<iconx deps>>=
+iconx.nw
+iconx.c
+@
+
+<<build iconx.c>>=
+<<iconx - rtt functions>>
+nrn 'rtt - iconx' iconx.c "$@"
+@
+
+<<build iconx>>=
+set --
+#set -- "$@" -Wextra
+set -- "$@" -Wno-long-long
+set -- "$@" -Wno-unused-function
+set -- "$@" -Werror -fmax-errors=3
+set -x
+gcc -ansi -E -P iconx.c -oiconx.E
+gcc -O2 -fno-common -Wall -ansi -pedantic "$@" iconx.c -oiconx
+@
+
+<<iconx - rtt functions>>=
+<<icont - rtt functions>>
+@
+
+<<iconx.r - enums>>=
+<<icont.r - enums>>
+<<iconx.r - typedefs>>=
+<<icont.r - typedefs>>
+<<iconx.r - structs or unions>>=
+<<icont.r - structs or unions>>
+<<iconx.r - globals>>=
+<<icont.r - globals>>
+<<iconx.r - impl>>=
+<<icont.r - impl>>
+<<iconx.r - definitions>>=
+<<icont.r - definitions>>
+<<iconx.r - macros>>=
+<<icont.r - macros>>
+@
+
+<<iconx.c - includes>>=
+<<icont.c - includes>>
+#include <sys/types.h>
+#include <dirent.h>
+#include <sys/time.h>
+#include <semaphore.h>
+#include <pthread.h>
+#include <sys/utsname.h>
+#include <termios.h>
+#include <sys/times.h>
+<<iconx.c - definitions>>=
+<<icont.c - definitions>>
+<<iconx.c - macros>>=
+<<icont.c - macros>>
+@

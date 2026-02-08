@@ -1,0 +1,90 @@
+<<icont.r - globals>>=
+/*
+ *  Global variables.
+ */
+
+/*
+ * Masks for accessing hash tables.
+ */
+INTERNAL int cmask;			/* mask for constant table hash */
+INTERNAL int fmask;			/* mask for field table hash */
+INTERNAL int gmask;			/* mask for global table hash */
+INTERNAL int imask;			/* mask for identifier table hash */
+INTERNAL int lmask;			/* mask for local table hash */
+
+/*
+ * Array sizes for various linker tables that can be expanded with realloc().
+ */
+INTERNAL unsigned int csize	= 100;	/* constant table */
+INTERNAL unsigned int lsize	= 100;	/* local table */
+INTERNAL unsigned int nsize	= 1000;	/* ipc/line num. assoc. table */
+INTERNAL unsigned int stsize	= 20000;	/* string space */
+INTERNAL unsigned int maxcode	= 15000;	/* code space */
+INTERNAL unsigned int fnmsize	= 10;	/* ipc/file name assoc. table */
+INTERNAL unsigned int maxlabels	= 500;	/* maximum num of labels/proc */
+
+/*
+ * Sizes of various hash tables.
+ */
+INTERNAL unsigned int lchsize	= 128;	/* constant hash table */
+INTERNAL unsigned int fhsize	= 32;	/* field hash table */
+INTERNAL unsigned int ghsize	= 128;	/* global hash table */
+INTERNAL unsigned int ihsize	= 128;	/* identifier hash table */
+INTERNAL unsigned int lhsize	= 128;	/* local hash table */
+
+/*
+ * Variables related to command processing.
+ */
+INTERNAL const char *g_progname = "icont";	/* program name for diagnostics */
+INTERNAL int silent	= 0;	/* -s: suppress info messages? */
+INTERNAL int uwarn	= 0;	/* -u: warn about undefined ids? */
+INTERNAL int trace	= 0;	/* -t: initial &trace value */
+INTERNAL int pponly	= 0;	/* -E: preprocess only */
+INTERNAL int strinv	= 0;	/* -f s: allow full string invocation */
+INTERNAL int verbose	= 1;	/* -v n: verbosity of commentary */
+INTERNAL int profile	= 0;	/* -p: enable icode profiling? */
+
+/*
+ * Files and related globals.
+ */
+INTERNAL char *lpath;			/* search path for $include */
+INTERNAL const char *ipath;			/* search path for linking */
+
+INTERNAL FILE *codefile	= 0;	/* current ucode output file */
+INTERNAL FILE *globfile	= 0;	/* current global table output file */
+
+INTERNAL const char *g_ofile	= NULL;	/* name of linker output file */
+
+INTERNAL const char *iconxloc;			/* path to iconx */
+INTERNAL long hdrsize;			/* size of iconx header */
+@
+
+<<icont.r - impl>>=
+/*
+ * tglobals.c - declaration and initialization of icont globals.
+ */
+
+/*
+ *  Initialize globals that cannot be handled statically.
+ */
+INTERNAL void initglob()
+   {
+   /*
+    * Round hash table sizes to next power of two, and set masks for hashing.
+    */
+   lchsize = round2(lchsize);
+   cmask = CASTING_IS_CODE_SMELL(unsigned int, int, lchsize - 1, lchsize - 1 <= INT_MAX);
+
+   fhsize = round2(fhsize);
+   fmask = CASTING_IS_CODE_SMELL(unsigned int, int, fhsize - 1, fhsize - 1 <= INT_MAX);
+
+   ghsize = round2(ghsize);
+   gmask = CASTING_IS_CODE_SMELL(unsigned int, int, ghsize - 1, ghsize - 1 <= INT_MAX);
+
+   ihsize = round2(ihsize);
+   imask = CASTING_IS_CODE_SMELL(unsigned int, int, ihsize - 1, ihsize - 1 <= INT_MAX);
+
+   lhsize = round2(lhsize);
+   lmask = CASTING_IS_CODE_SMELL(unsigned int, int, lhsize - 1, lhsize - 1 <= INT_MAX);
+   }
+@

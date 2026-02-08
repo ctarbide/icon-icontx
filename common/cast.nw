@@ -1,0 +1,41 @@
+
+<<rtt - COMMON - CAST - definitions>>=
+#ifdef __GNUC__
+#define sub_overflow_long(a, b, diff) __builtin_sub_overflow(a, b, &diff)
+#endif
+@
+
+<<rtt - COMMON - CAST - impl>>=
+#ifndef __GNUC__
+static inline int sub_overflow_long(long a, long b, long *result)
+{
+    if ((b > 0 && a < LONG_MIN + b) ||
+        (b < 0 && a > LONG_MAX + b)) {
+        return 1;  /* overflow */
+    }
+    *result = a - b;
+    return 0;
+}
+#endif
+@
+
+these are a cheap and wrong, the right check is sub_overflow_long above
+
+<<rtt - COMMON - CAST - macros>>=
+#define CAN_CAST_LONG_INT_TO_INT(v) (INT_MIN <= (v) && (v) <= INT_MAX)
+#define CAN_CAST_PTRDIFF_T_TO_INT(v) (INT_MIN <= (v) && (v) <= INT_MAX)
+@
+
+<<rtt - COMMON - CAST - macros>>=
+#ifdef NDEBUG
+#define CASTING_IS_CODE_SMELL(from,to,expr,premise) ((to)(expr))
+#else
+#define CASTING_IS_CODE_SMELL(from,to,expr,premise) (assert(premise),(to)(expr))
+#endif
+@
+
+<<c source - COMMON - CAST - macros>>=
+
+<<rtt - COMMON - CAST - noexpand>>=
+
+@

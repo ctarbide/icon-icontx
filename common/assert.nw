@@ -1,0 +1,32 @@
+
+<<rtt - COMMON - ASSERT - macros>>=
+#ifdef NDEBUG
+#define	assert(x) (void)0
+#else
+#define assert(x) ((void)((x) || (assert_fail(#x, __FILE__, __LINE__),0)))
+#endif
+@
+
+<<rtt - COMMON - ASSERT - noexpand>>=
+#noexpand assert
+@
+
+<<rtt - COMMON - ASSERT - impl>>=
+void
+assert_fail(assertion, file, line)
+const char *assertion, *file;
+unsigned int line;
+   {
+   fprintf(stderr, "%s: %u: assertion failure: '%s'\n",
+      file, line, assertion);
+   exit(1);
+   }
+@
+
+<<c source - COMMON - ASSERT - macros>>=
+<<rtt - COMMON - ASSERT - macros>>
+@
+
+<<rtt - COMMON - ASSERT - definitions>>=
+
+@

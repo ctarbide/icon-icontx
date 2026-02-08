@@ -1,0 +1,9 @@
+
+# ./icon hello-icont.icn
+# ./icont hello-icont.icn && ./hello-icont
+# ./icont -s -u hello-icont.icn && ./hello-icont
+# ./icont -s -u -N -o hw hello-icont.icn && ./iconx hw
+
+procedure main(args)
+    write("hello world!")
+end

@@ -1,0 +1,60 @@
+/*
+ * lexdef.h -- common definitions for use with the lexical analyzer.
+ */
+
+<<icont.r - structs or unions>>=
+/*
+ * Token table structure.
+ */
+
+struct toktab {
+   const char *t_word;		/* token */
+   int  t_type;			/* token type returned by yylex */
+   int  t_flags;		/* flags for semicolon insertion */
+   };
+@
+
+<<icont.c - definitions>>=
+#define LEXDEF_T_Ident		&toktab[0]
+#define LEXDEF_T_Int		&toktab[1]
+#define LEXDEF_T_Real		&toktab[2]
+#define LEXDEF_T_String	&toktab[3]
+#define LEXDEF_T_Cset		&toktab[4]
+#define LEXDEF_T_Eof		&toktab[5]
+
+/*
+ * t_flags values for token table.
+ */
+
+#define Beginner 1		/* token can follow a semicolon */
+#define Ender    2		/* token can precede a semicolon */
+
+/*
+ * optab contains token information along with pointers to implementation
+ *  information for each operator. Special symbols are also included.
+ */
+#define Unary  1
+#define Binary 2
+@
+
+<<icont.r - structs or unions>>=
+struct optab {
+   struct toktab tok;        /* token information for the operator symbol */
+   int expected;	     /* what is expected in data base: Unary/Binary */
+   struct implementation *unary;  /* data base entry for unary version */
+   struct implementation *binary; /* data base entry for binary version */
+   };
+@
+
+<<icont.c - definitions>>=
+/*
+ * Miscellaneous.
+ */
+
+#define isoctal(c) ((c)>='0'&&(c)<='7')	/* macro to test for octal digit */
+#define NextChar   nextchar()		/* macro to get next character */
+#define PushChar(c) peekc=(c)		/* macro to push back a character */
+
+#define Comment '#'			/* comment beginner */
+#define Escape  '\\'			/* string literal escape character */
+@

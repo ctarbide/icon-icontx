@@ -1,0 +1,377 @@
+
+This is a literate-programming-based source code; see [1] for more
+details.
+
+To build this project, coolscripts [2] and icon-rtt [3] need to be
+installed. icon-rtt is a C language superset.
+
+With both installed and on the PATH, running ./build.sh should build
+everything.
+
+The reference example of the above technique is at [4].
+
+- [1]: https://github.com/ctarbide/coolscripts/blob/master/bin/nofake-README.txt
+
+- [2]: https://github.com/ctarbide/coolscripts/blob/master/README.txt
+
+- [3]: https://github.com/ctarbide/icon-rtt
+
+- [4]: https://github.com/ctarbide/lisp9
+
+this header is used by both rtt and the final c file
+
+<<icont.c - header>>=
+<<c std>>
+<<icont.c - includes>>
+<<size_t_aux.h>>
+<<icont.c - definitions>>
+<<icont.c - macros>>
+@
+
+<<icont.r - noexpand>>=
+#noexpand NULL
+@
+
+<<rtt - icont - preamble>>=
+#ifndef __RTT__
+#error "Not using rtt?"
+#endif
+#define __STRICT_ANSI__ 1
+#define __STDC__ 1
+#define __STDC_VERSION__ 199901L
+<<icont.r - passthru>>
+<<icont.r - typedef IGNORE>>
+<<icont.r - definitions>>
+<<icont.r - macros>>
+@
+
+<<rtt - icont>>=
+<<rtt - icont - preamble>>
+<<icont.c - header>>
+<<icont.r - noexpand>>
+#output __RTT_OUTPUT
+<<icont.r - typedefs>>
+<<icont.r - enums>>
+<<icont.r - structs or unions>>
+<<icont.r - globals>>
+<<icont.r - impl>>
+@
+
+<<icont.c - includes>>=
+#include <stddef.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <limits.h>
+#include <errno.h>
+#include <signal.h>
+#include <setjmp.h>
+#include <unistd.h>
+#include <inttypes.h>
+#include <ctype.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <time.h>
+#include <dlfcn.h>
+#include <math.h>
+@
+
+<<targets>>=
+icont.c
+icont
+@
+
+<<icont.c deps>>=
+../common/cast.nw
+../common/assert.nw
+../common/compiler.nw
+icont.nw
+define.nw
+features.nw
+size_t_aux.nw
+localely.nw
+lcode.nw
+cstructs.nw
+lglob.nw
+typedefs.nw
+llex.nw
+opdefs.nw
+error.nw
+treeh.nw
+tree.nw
+yylex.nw
+ttoken.nw
+header.nw
+linkh.nw
+link.nw
+config.nw
+rstructs.nw
+parserr.nw
+trans.nw
+lexdef.nw
+lextab.nw
+tglobals.nw
+lmem.nw
+version.nw
+lsym.nw
+lnklist.nw
+lfile.nw
+fdefs.nw
+util.nw
+filepart.nw
+localely-dist.nw
+tsymh.nw
+tsym.nw
+keyword.nw
+arch.nw
+rmacros.nw
+cpuconf.nw
+long.nw
+opcode.nw
+alloc.nw
+tmem.nw
+strtbl.nw
+ipp.nw
+tparse.nw
+tcode.nw
+munix.nw
+esctab.nw
+kdefs.nw
+report.nw
+tunix.nw
+@
+
+<<icont deps>>=
+icont.c
+icont.nw
+@
+
+<<c std>>=
+#ifndef _BSD_SOURCE
+#define _BSD_SOURCE
+#endif
+#ifndef _ISOC99_SOURCE
+#define _ISOC99_SOURCE
+#endif
+#ifndef _XOPEN_SOURCE
+#define _XOPEN_SOURCE           600
+#endif
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE         200112L
+#endif
+@
+
+<<icont.r - passthru>>=
+#define __PT__va_arg(_1, _2) passthru(va_arg(_1, passthru(_2)))
+
+#define __PT__fpclassify(x) passthru(fpclassify(passthru(x)))
+#define __PT__isinf(x)      passthru(     isinf(passthru(x)))
+#define __PT__isnan(x)      passthru(     isnan(passthru(x)))
+#define __PT__isnormal(x)   passthru(  isnormal(passthru(x)))
+#define __PT__isfinite(x)   passthru(  isfinite(passthru(x)))
+
+#undef va_arg
+#define va_arg(_1, _2) __PT__va_arg(_1, _2)
+@
+
+ignored typedefs in rtt
+
+<<icont.r - typedef IGNORE>>=
+typedef IGNORE __builtin_va_list;
+typedef IGNORE va_list;
+typedef IGNORE _Bool;
+@
+
+<<icont.r - noexpand - system>>=
+#ifdef INFINITY
+#noexpand INFINITY
+#endif
+#ifdef isalpha
+#noexpand isalpha
+#endif
+#ifdef UINT64_MAX
+#noexpand UINT64_MAX
+#endif
+#ifdef UINT32_MAX
+#noexpand UINT32_MAX
+#endif
+@
+
+<<icont.r - noexpand>>=
+<<icont.r - noexpand - system>>
+@
+
+<<icont.r - noexpand>>=
+#noexpand SIZE_MAX
+#noexpand SIZE_BITS __EXPAND__SIZE_BITS
+#noexpand SIZE_BYTES
+#noexpand SSIZE_T
+#noexpand SSIZE_MIN
+#noexpand SSIZE_MAX
+@
+
+<<icont - rtt functions>>=
+rtt_gdb(){ gdb --quiet --args rtt "$@"; }
+rtt__pure_c__stdout(){
+    __RTT_PURE_C__=1; export __RTT_PURE_C__
+    set -- -D__RTT__=1 -D__RTT_PURE_C__=1 "$@"
+    set -- -D__RTT_OUTPUT='"/dev/stdout"' "$@"
+    rtt -x "$@"
+}
+rtt__stdout(){
+    set -- -D__RTT__=1 "$@"
+    set -- -D__RTT_OUTPUT='"/dev/stdout"' "$@"
+    rtt -x "$@"
+}
+rtt__stdout__preproc(){
+    set -- -D__RTT__=1 "$@"
+    set -- -D__RTT_OUTPUT='"/dev/stdout"' "$@"
+    rtt -x -E -P "$@"
+}
+# nofake-rtt-nofake generator cycle
+nrn__SKIP(){
+    rtt_in=$1; shift
+    tangle_out=$1; shift
+    nofake --error -R"${rtt_in}" "$@" |
+        rtt__pure_c__stdout - |
+        CHMOD='chmod 0444' nofake.sh --error \
+            -R"${tangle_out}" -o"${tangle_out}" "$@" -
+}
+nrn(){
+    set -x
+    rtt_in=$1; shift
+    tangle_out=$1; shift
+    cat "$@" >nrn.input
+    nofake --error -R"${rtt_in}" nrn.input >nrn_n.r
+    rtt__stdout__preproc nrn_n.r >nrn_nr.E
+    rtt__stdout nrn_n.r >nrn_nr.nw
+    nofake.sh --error -R"${tangle_out}" -onrn_nrn.output "$@" nrn_nr.nw
+    rm -f "${tangle_out}"
+    cp -av nrn_nrn.output "${tangle_out}"
+    chmod 0444 "${tangle_out}"
+}
+@
+
+<<icont.c - typedefs>>=
+<<typedef ALIGN>>
+<<typedef DIGIT>>
+<<typedef word>>
+<<typedef uword>>
+<<typedef pointer>>
+<<typedef dptr>>
+<<typedef C_integer>>
+<<typedef continuation>>
+<<typedef inst>>
+<<typedef nodeptr>>
+<<typedef cdefn_t>>
+<<typedef infile_t>>
+<<typedef buffer_t>>
+@
+
+<<icont.c - enums>>=
+<<untagged enums>>
+@
+
+<<icont.c - structs or unions>>=
+<<union field>>
+<<struct node>>
+<<struct gentry>>
+<<struct toktab>>
+<<struct optab>>
+<<union xval>>
+<<struct rentry>>
+<<struct lfile>>
+<<struct invkl>>
+<<struct fentry>>
+<<struct ientry>>
+<<struct fileparts>>
+<<struct lentry>>
+<<struct header>>
+<<struct centry>>
+<<struct keyent>>
+<<struct ipc_line>>
+<<struct ipc_fname>>
+<<struct descrip>>
+<<struct opentry>>
+<<struct str_entry>>
+<<struct str_buf>>
+<<struct str_buf_frag>>
+<<struct ppcmd>>
+<<struct loopstk>>
+<<struct casestk>>
+<<struct creatstk>>
+<<struct tlentry>>
+<<struct tgentry>>
+<<struct tcentry>>
+@
+
+<<icont.c>>=
+<<icont.c - header>>
+<<icont.c - typedefs>>
+<<icont.c - enums>>
+<<icont.c - structs or unions>>
+<<protos>>
+<<protos - static>>
+<<globals>>
+<<impl>>
+@
+
+<<build icont.c>>=
+<<icont - rtt functions>>
+nrn 'rtt - icont' icont.c "$@"
+@
+
+<<build icont>>=
+<<build icont - gcc>>
+#@<<build icont - clang>>
+@
+
+-fsanitize is very aggressive and adds runtime checks
+
+-Wstrict-aliasing=1 is most aggressive (false positives)
+-Wstrict-aliasing=2 is moderate
+-Wstrict-aliasing=3 is least aggressive
+
+<<build icont - gcc>>=
+set -- -Wall -Wextra -Wundef -fvisibility=hidden
+#set -- "$@" -fsanitize=undefined
+#set -- "$@" -fsanitize-undefined-trap-on-error
+set -- "$@" -fstrict-aliasing
+set -- "$@" -fno-strict-overflow
+set -- "$@" -Wstrict-overflow=5 -Wstrict-aliasing=1
+set -- "$@" -Wstrict-prototypes -Wmissing-prototypes
+set -- "$@" -Wshadow -Wconversion -Wsign-conversion
+set -- "$@" -Wno-long-long -Wredundant-decls
+set -- "$@" -Wpointer-arith -Wdeclaration-after-statement
+set -- "$@" -Wbad-function-cast -Wfloat-equal
+set -- "$@" -Waggregate-return -Wwrite-strings
+set -- "$@" -Wno-unused-parameter -Wno-missing-field-initializers
+set -- "$@" -Wno-implicit-fallthrough
+set -- "$@" -Werror -fmax-errors=5
+set -x
+gcc -O2 -fno-common -ansi -pedantic "$@" icont.c -oicont
+@
+
+<<icont.r - noexpand>>=
+<<rtt - COMMON - ASSERT - noexpand>>
+<<rtt - COMMON - CAST - noexpand>>
+<<icont.r - definitions>>=
+<<rtt - COMMON - ASSERT - definitions>>
+<<rtt - COMMON - CAST - definitions>>
+<<icont.r - macros>>=
+<<rtt - COMMON - ASSERT - macros>>
+<<rtt - COMMON - CAST - macros>>
+<<icont.r - enums>>=
+
+<<icont.r - impl>>=
+<<rtt - COMMON - ASSERT - impl>>
+<<icont.c - macros>>=
+<<c source - COMMON - ASSERT - macros>>
+<<c source - COMMON - CAST - macros>>
+<<untagged enums>>=
+
+<<icont.c - definitions>>=
+#define AMALGAMATION_BUILD 1
+<<linkage and visibility - definitions>>
+<<flow analysis - noreturn - definitions>>
+@

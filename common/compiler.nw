@@ -1,0 +1,38 @@
+
+tip:
+
+   use -fvisibility=hidden on gcc and clang to configure a new default
+   for all symbols
+
+<<linkage and visibility - definitions>>=
+#if defined(_WIN32)
+  #if defined(BUILDING_LIB)
+    #define API __declspec(dllexport)
+  #else
+    #define API __declspec(dllimport)
+  #endif
+#else
+  #define API __attribute__((visibility("default")))
+#endif
+
+#if defined(AMALGAMATION_BUILD)
+  #define INTERNAL static
+#else
+  #define INTERNAL __attribute__((visibility("hidden")))
+#endif
+@
+
+<<flow analysis - noreturn - definitions>>=
+#ifdef __RTT__
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+#define RTT_NORETURN noreturn
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+#define RTT_NORETURN _Noreturn
+#elif defined(__GNUC__) || defined(__clang__)
+#define RTT_NORETURN __attribute__((__noreturn__))
+#elif defined(_MSC_VER)
+#define RTT_NORETURN __declspec(noreturn)
+#else
+#define RTT_NORETURN
+#endif
+@

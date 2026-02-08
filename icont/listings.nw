@@ -1,0 +1,223 @@
+automatically generated from Makefile.nw and sources below
+
+<<set phony targets>>=
+
+<<push phony targets>>=
+
+<<set sources>>=
+set -- "$@" 'Makefile.nw';
+set -- "$@" 'icont.nw';
+set -- "$@" 'ixhdr.nw';
+set -- "$@" 'localely.nw';
+set -- "$@" 'newhdr.nw';
+<<push sources>>=
+push(@$listref, q{Makefile.nw});
+push(@$listref, q{icont.nw});
+push(@$listref, q{ixhdr.nw});
+push(@$listref, q{localely.nw});
+push(@$listref, q{newhdr.nw});
+<<set targets>>=
+set -- "$@" 'hdr.h';
+set -- "$@" 'icont';
+set -- "$@" 'icont.c';
+set -- "$@" 'ixhdr.c';
+set -- "$@" 'ixhdr.hdr';
+set -- "$@" 'localely-dist.nw';
+set -- "$@" 'newhdr';
+set -- "$@" 'newhdr.c';
+<<push targets>>=
+push(@$listref, q{hdr.h});
+push(@$listref, q{icont});
+push(@$listref, q{icont.c});
+push(@$listref, q{ixhdr.c});
+push(@$listref, q{ixhdr.hdr});
+push(@$listref, q{localely-dist.nw});
+push(@$listref, q{newhdr});
+push(@$listref, q{newhdr.c});
+<<set hdr.h deps>>=
+set -- "$@" 'ixhdr.hdr';
+set -- "$@" 'newhdr';
+set -- "$@" 'newhdr.nw';
+<<push hdr.h deps>>=
+push(@$listref, q{ixhdr.hdr});
+push(@$listref, q{newhdr});
+push(@$listref, q{newhdr.nw});
+<<set icont deps>>=
+set -- "$@" 'icont.c';
+set -- "$@" 'icont.nw';
+<<push icont deps>>=
+push(@$listref, q{icont.c});
+push(@$listref, q{icont.nw});
+<<set icont.c deps>>=
+set -- "$@" '../common/assert.nw';
+set -- "$@" '../common/cast.nw';
+set -- "$@" '../common/compiler.nw';
+set -- "$@" 'alloc.nw';
+set -- "$@" 'arch.nw';
+set -- "$@" 'config.nw';
+set -- "$@" 'cpuconf.nw';
+set -- "$@" 'cstructs.nw';
+set -- "$@" 'define.nw';
+set -- "$@" 'error.nw';
+set -- "$@" 'esctab.nw';
+set -- "$@" 'fdefs.nw';
+set -- "$@" 'features.nw';
+set -- "$@" 'filepart.nw';
+set -- "$@" 'header.nw';
+set -- "$@" 'icont.nw';
+set -- "$@" 'ipp.nw';
+set -- "$@" 'kdefs.nw';
+set -- "$@" 'keyword.nw';
+set -- "$@" 'lcode.nw';
+set -- "$@" 'lexdef.nw';
+set -- "$@" 'lextab.nw';
+set -- "$@" 'lfile.nw';
+set -- "$@" 'lglob.nw';
+set -- "$@" 'link.nw';
+set -- "$@" 'linkh.nw';
+set -- "$@" 'llex.nw';
+set -- "$@" 'lmem.nw';
+set -- "$@" 'lnklist.nw';
+set -- "$@" 'localely-dist.nw';
+set -- "$@" 'localely.nw';
+set -- "$@" 'long.nw';
+set -- "$@" 'lsym.nw';
+set -- "$@" 'munix.nw';
+set -- "$@" 'opcode.nw';
+set -- "$@" 'opdefs.nw';
+set -- "$@" 'parserr.nw';
+set -- "$@" 'report.nw';
+set -- "$@" 'rmacros.nw';
+set -- "$@" 'rstructs.nw';
+set -- "$@" 'size_t_aux.nw';
+set -- "$@" 'strtbl.nw';
+set -- "$@" 'tcode.nw';
+set -- "$@" 'tglobals.nw';
+set -- "$@" 'tmem.nw';
+set -- "$@" 'tparse.nw';
+set -- "$@" 'trans.nw';
+set -- "$@" 'tree.nw';
+set -- "$@" 'treeh.nw';
+set -- "$@" 'tsym.nw';
+set -- "$@" 'tsymh.nw';
+set -- "$@" 'ttoken.nw';
+set -- "$@" 'tunix.nw';
+set -- "$@" 'typedefs.nw';
+set -- "$@" 'util.nw';
+set -- "$@" 'version.nw';
+set -- "$@" 'yylex.nw';
+<<push icont.c deps>>=
+push(@$listref, q{../common/assert.nw});
+push(@$listref, q{../common/cast.nw});
+push(@$listref, q{../common/compiler.nw});
+push(@$listref, q{alloc.nw});
+push(@$listref, q{arch.nw});
+push(@$listref, q{config.nw});
+push(@$listref, q{cpuconf.nw});
+push(@$listref, q{cstructs.nw});
+push(@$listref, q{define.nw});
+push(@$listref, q{error.nw});
+push(@$listref, q{esctab.nw});
+push(@$listref, q{fdefs.nw});
+push(@$listref, q{features.nw});
+push(@$listref, q{filepart.nw});
+push(@$listref, q{header.nw});
+push(@$listref, q{icont.nw});
+push(@$listref, q{ipp.nw});
+push(@$listref, q{kdefs.nw});
+push(@$listref, q{keyword.nw});
+push(@$listref, q{lcode.nw});
+push(@$listref, q{lexdef.nw});
+push(@$listref, q{lextab.nw});
+push(@$listref, q{lfile.nw});
+push(@$listref, q{lglob.nw});
+push(@$listref, q{link.nw});
+push(@$listref, q{linkh.nw});
+push(@$listref, q{llex.nw});
+push(@$listref, q{lmem.nw});
+push(@$listref, q{lnklist.nw});
+push(@$listref, q{localely-dist.nw});
+push(@$listref, q{localely.nw});
+push(@$listref, q{long.nw});
+push(@$listref, q{lsym.nw});
+push(@$listref, q{munix.nw});
+push(@$listref, q{opcode.nw});
+push(@$listref, q{opdefs.nw});
+push(@$listref, q{parserr.nw});
+push(@$listref, q{report.nw});
+push(@$listref, q{rmacros.nw});
+push(@$listref, q{rstructs.nw});
+push(@$listref, q{size_t_aux.nw});
+push(@$listref, q{strtbl.nw});
+push(@$listref, q{tcode.nw});
+push(@$listref, q{tglobals.nw});
+push(@$listref, q{tmem.nw});
+push(@$listref, q{tparse.nw});
+push(@$listref, q{trans.nw});
+push(@$listref, q{tree.nw});
+push(@$listref, q{treeh.nw});
+push(@$listref, q{tsym.nw});
+push(@$listref, q{tsymh.nw});
+push(@$listref, q{ttoken.nw});
+push(@$listref, q{tunix.nw});
+push(@$listref, q{typedefs.nw});
+push(@$listref, q{util.nw});
+push(@$listref, q{version.nw});
+push(@$listref, q{yylex.nw});
+<<set ixhdr.c deps>>=
+set -- "$@" '../common/assert.nw';
+set -- "$@" '../common/cast.nw';
+set -- "$@" '../common/compiler.nw';
+set -- "$@" 'alloc.nw';
+set -- "$@" 'config.nw';
+set -- "$@" 'define.nw';
+set -- "$@" 'icont.nw';
+set -- "$@" 'ixhdr.nw';
+set -- "$@" 'localely.nw';
+set -- "$@" 'munix.nw';
+set -- "$@" 'size_t_aux.nw';
+set -- "$@" 'typedefs.nw';
+<<push ixhdr.c deps>>=
+push(@$listref, q{../common/assert.nw});
+push(@$listref, q{../common/cast.nw});
+push(@$listref, q{../common/compiler.nw});
+push(@$listref, q{alloc.nw});
+push(@$listref, q{config.nw});
+push(@$listref, q{define.nw});
+push(@$listref, q{icont.nw});
+push(@$listref, q{ixhdr.nw});
+push(@$listref, q{localely.nw});
+push(@$listref, q{munix.nw});
+push(@$listref, q{size_t_aux.nw});
+push(@$listref, q{typedefs.nw});
+<<set ixhdr.hdr deps>>=
+set -- "$@" 'ixhdr.c';
+set -- "$@" 'ixhdr.nw';
+<<push ixhdr.hdr deps>>=
+push(@$listref, q{ixhdr.c});
+push(@$listref, q{ixhdr.nw});
+<<set localely-dist.nw deps>>=
+set -- "$@" 'localely.nw';
+<<push localely-dist.nw deps>>=
+push(@$listref, q{localely.nw});
+<<set newhdr deps>>=
+set -- "$@" 'newhdr.c';
+set -- "$@" 'newhdr.nw';
+<<push newhdr deps>>=
+push(@$listref, q{newhdr.c});
+push(@$listref, q{newhdr.nw});
+<<set newhdr.c deps>>=
+set -- "$@" '../common/assert.nw';
+set -- "$@" '../common/cast.nw';
+set -- "$@" '../common/compiler.nw';
+set -- "$@" 'config.nw';
+set -- "$@" 'icont.nw';
+set -- "$@" 'newhdr.nw';
+<<push newhdr.c deps>>=
+push(@$listref, q{../common/assert.nw});
+push(@$listref, q{../common/cast.nw});
+push(@$listref, q{../common/compiler.nw});
+push(@$listref, q{config.nw});
+push(@$listref, q{icont.nw});
+push(@$listref, q{newhdr.nw});
+@

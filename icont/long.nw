@@ -1,0 +1,35 @@
+/*
+ *  long.c -- functions for handling long values on 16-bit computers.
+ */
+
+/* #include "../h/gsupport.h" */
+
+<<icont.r - impl>>=
+/*
+ * Write a long string in int-sized chunks.
+ */
+long longwrite(s, len, file)
+FILE *file;
+char *s;
+long len;
+   {
+   size_t tally = 0, n = 0, leftover, loopnum, len_ok;
+   char *p;
+
+   len_ok = CASTING_IS_CODE_SMELL(long, size_t, len, len >= 0);
+
+   leftover = len_ok % MaxInt;
+   for (p = s, loopnum = len_ok / MaxInt; loopnum; loopnum--) {
+      n = fwrite(p,sizeof(char),MaxInt,file);
+      tally += n;
+      p += MaxInt;
+   }
+   if (leftover) {
+      n = fwrite(p,sizeof(char),leftover,file);
+      tally += n;
+      }
+   if (tally != len_ok)
+      return -1;
+   else return CASTING_IS_CODE_SMELL(size_t, long, tally, tally <= LONG_MAX);
+   }
+@

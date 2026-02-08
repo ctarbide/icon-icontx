@@ -1,0 +1,171 @@
+<<icont.r - impl>>=
+/*
+ * tree.c -- functions for constructing parse trees
+ */
+
+/*
+ *  tree[1-6] construct parse tree nodes with specified values.
+ *   Parameters a and b are line and column information,
+ *   while parameters c through f are values to be assigned to n_field[0-3].
+ *   Note that this could be done with a single routine; a separate routine
+ *   for each node size is used for speed and simplicity.
+ */
+INTERNAL nodeptr tree1(type)
+int type;
+   {
+   nodeptr t;
+
+   t = NewNode(0);
+   t->n_type = type;
+   return t;
+   }
+
+INTERNAL nodeptr tree2(type, loc_model)
+int type;
+nodeptr loc_model;
+   {
+   nodeptr t;
+
+   t = NewNode(0);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   return t;
+   }
+
+INTERNAL nodeptr tree3(type, loc_model, c)
+int type;
+nodeptr loc_model;
+nodeptr c;
+   {
+   nodeptr t;
+
+   t = NewNode(0);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_ptr = c;
+   return t;
+   }
+
+INTERNAL nodeptr tree4(type, loc_model, c, d)
+int type;
+nodeptr loc_model;
+nodeptr c, d;
+   {
+   nodeptr t;
+
+   t = NewNode(1);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_ptr = c;
+   t->n_field[1].n_ptr = d;
+   return t;
+   }
+
+INTERNAL nodeptr tree5(type, loc_model, c, d, e)
+int type;
+nodeptr loc_model;
+nodeptr c, d, e;
+   {
+   nodeptr t;
+
+   t = NewNode(2);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_ptr = c;
+   t->n_field[1].n_ptr = d;
+   t->n_field[2].n_ptr = e;
+   return t;
+   }
+
+INTERNAL nodeptr tree6(type, loc_model, c, d, e, f)
+int type;
+nodeptr loc_model;
+nodeptr c, d, e, f;
+   {
+   nodeptr t;
+
+   t = NewNode(3);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_ptr = c;
+   t->n_field[1].n_ptr = d;
+   t->n_field[2].n_ptr = e;
+   t->n_field[3].n_ptr = f;
+   return t;
+   }
+
+INTERNAL nodeptr buildarray(a,lb,e,rb)
+nodeptr a, lb, e, rb;
+   {
+   nodeptr t, t2;
+   if (e->n_type == N_Elist) {
+      t2 = int_leaf(lb->n_type, lb, (int)lb->n_field[0].n_val);
+      t = tree5(N_Binop, t2, t2, buildarray(a,lb,e->n_field[0].n_ptr,rb),
+		e->n_field[1].n_ptr);
+      free(e);
+      }
+   else
+      t = tree5(N_Binop, lb, lb, a, e);
+   return t;
+   }
+
+INTERNAL nodeptr int_leaf(type, loc_model, c)
+int type;
+nodeptr loc_model;
+int c;
+   {
+   nodeptr t;
+
+   t = NewNode(0);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_val = c;
+   return t;
+   }
+
+INTERNAL nodeptr c_str_leaf(type, loc_model, c)
+int type;
+nodeptr loc_model;
+const char *c;
+   {
+   nodeptr t;
+
+   t = NewNode(0);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_str = c;
+   return t;
+   }
+
+INTERNAL nodeptr i_str_leaf(type, loc_model, c, d)
+int type;
+nodeptr loc_model;
+const char *c;
+int d;
+   {
+   nodeptr t;
+
+   t = NewNode(1);
+   t->n_type = type;
+   t->n_file = loc_model->n_file;
+   t->n_line = loc_model->n_line;
+   t->n_col = loc_model->n_col;
+   t->n_field[0].n_str = c;
+   t->n_field[1].n_val = d;
+   return t;
+   }
+@
