@@ -1,0 +1,18 @@
+
+This is an experimental version of the Icon translator and
+interpreter, it uses a literate-programming-based source code; see [1]
+for more details.
+
+The canonical source is at https://github.com/ctarbide/icon-icontx.
+
+To build this project, coolscripts [2] and icon-rtt [3] need to be
+installed. icon-rtt is a C language superset.
+
+With both installed and on the PATH, running ./build.sh should build
+everything.
+
+- [1]: https://github.com/ctarbide/coolscripts/blob/master/bin/nofake-README.txt
+
+- [2]: https://github.com/ctarbide/coolscripts/blob/master/README.txt
+
+- [3]: https://github.com/ctarbide/icon-rtt
